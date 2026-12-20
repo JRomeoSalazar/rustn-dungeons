@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+target/
+src/generated/
+public/sprites/
+test-results/
+playwright-report/
+lighthouse/
