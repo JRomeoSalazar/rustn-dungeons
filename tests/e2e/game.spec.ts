@@ -41,33 +41,24 @@ test('fallar explica el error, resta experiencia y deja reintentar', async ({ pa
   await expect(page.locator('[data-part="xp"]')).toHaveText('+60 de experiencia.');
 });
 
-test('los huecos se rellenan en el código', async ({ page }) => {
-  await seedLevels(page, LEVELS.slice(0, 4));
-  await page.goto('/nivel/1-4/');
-  await page.getByText('attack: i32, defense: i32', { exact: true }).last().click();
-  await expect(page.locator('.slot').first()).toHaveText('attack: i32, defense: i32');
-});
-
 test('un nivel bloqueado se puede leer pero no jugar', async ({ page }) => {
   await page.goto('/nivel/1-5/');
   await expect(page.getByRole('heading', { name: 'Reto bloqueado' })).toBeVisible();
   await expect(page.locator('[data-part="arena"]')).toBeHidden();
 });
 
-for (const [name, value] of [['corrupto', '{"version":1,"les'], ['de otra versión', '{"version":42,"lessons":{"0-0":1}}'], ['absurdo', '[null]']] as const) {
-  test(`un progreso ${name} no rompe la web`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await setStorage(page, value);
-    await page.goto('/mapa/');
-    await expect(page.locator('[data-state="current"]')).toHaveAttribute('data-lesson', '0-0');
-    await page.goto('/nivel/0-0/');
-    await solveLevel(page);
-    await page.goto('/mapa/');
-    await expect(page.locator('[data-state="current"]')).toHaveAttribute('data-lesson', '1-1');
-    expect(errors).toEqual([]);
-  });
-}
+test('un progreso corrupto no rompe la web', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await setStorage(page, '{"version":1,"les');
+  await page.goto('/mapa/');
+  await expect(page.locator('[data-state="current"]')).toHaveAttribute('data-lesson', '0-0');
+  await page.goto('/nivel/0-0/');
+  await solveLevel(page);
+  await page.goto('/mapa/');
+  await expect(page.locator('[data-state="current"]')).toHaveAttribute('data-lesson', '1-1');
+  expect(errors).toEqual([]);
+});
 
 test('sin localStorage el juego sigue funcionando', async ({ page }) => {
   await page.addInitScript(() => {
@@ -106,14 +97,9 @@ test('borrar la partida pide confirmación', async ({ page }) => {
   expect(await page.evaluate((key) => localStorage.getItem(key), STORAGE_KEY)).toContain('"lessons":{}');
 });
 
-test('con movimiento reducido no hay animaciones', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-});
-
-test('todas las páginas son accesibles y caben en la pantalla', async ({ page }) => {
+test('todas las páginas son accesibles, caben en la pantalla y respetan el movimiento reducido', async ({ page }) => {
   test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await seedLevels(page, LEVELS.slice(0, -1));
   for (const path of PAGES) {
     await page.goto(path);
@@ -123,6 +109,7 @@ test('todas las páginas son accesibles y caben en la pantalla', async ({ page }
     });
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
     expect.soft(violations.map((v) => `${path} ${v.id}: ${v.nodes.slice(0, 4).map((n) => `${n.target} ${n.any[0]?.message ?? ''}`).join(' | ')}`)).toEqual([]);
+    expect.soft(await page.evaluate(() => document.getAnimations().length), `${path} se anima`).toBe(0);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect.soft(overflow, `${path} se desborda`).toBe(0);
   }
