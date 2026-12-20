@@ -4,12 +4,18 @@
 
 1. Every new or changed behavior ships with its tests in the same change. Only changes without behavior, such as docs or styling, are exempt.
 2. Fix a bug by first writing a test that fails because of it.
-3. Test at the lowest level that can prove the behavior:
+3. Use TDD for all logic in `src/lib/` and `scripts/lib/`, one behavior at a time:
+   - **Red:** write the test and run it. It must fail because the behavior is missing, not because of a typo or a broken import.
+   - **Green:** write the minimum code that makes it pass.
+   - **Refactor:** clean up with the tests passing.
+
+   Elsewhere, tests can be written before or after the code.
+4. Test at the lowest level that can prove the behavior:
    - **Unit:** pure logic. Move logic out of islands and scripts into `src/lib/` or `scripts/lib/` so it can be tested here.
    - **Integration:** anything that needs the Rust compiler, including each checkpoint program.
    - **End to end:** what only a browser can show, such as a player journey, the keyboard or storage.
-4. Keep each suite's share of the total number of tests within the target below.
-5. Keep unit coverage at 80 % or more of lines and functions. Never lower the threshold or delete a test to make it pass.
+5. Keep each suite's share of the total number of tests within the target below.
+6. Keep unit coverage at 80 % or more of lines and functions. Never lower the threshold or delete a test to make it pass.
 
 CI enforces part of this:
 
@@ -18,7 +24,7 @@ CI enforces part of this:
 
 If a module really cannot be imported by those tests, add it to `EXEMPT` in `scripts/lib/test-policy.ts` with the reason. Entries that are no longer needed also make the check fail.
 
-Importing a module does not prove that its tests are good, and `.astro` components are not checked. Review rules 1 to 3 by hand.
+Importing a module does not prove that its tests are good, and `.astro` components are not checked. Nor can CI tell whether a test was written first. Review rules 1 to 4 by hand.
 
 ## Suites
 
