@@ -12,6 +12,7 @@
 - [x] Project documentation in `docs/`
 - [x] Rename to Rust'n Dungeons, legal notice and licenses
 - [x] Continuous integration with GitHub Actions
+- [x] Test policy check: share of each suite and no module without tests
 
 ## Next
 - [ ] Playtest World 1 with developers who do not know Rust

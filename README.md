@@ -80,6 +80,7 @@ Then open the address Astro prints, normally <http://localhost:4321>. The first 
 | `bun run verify` | Checks lessons and challenges against the compiler. Run it again after editing content while `dev` is running |
 | `bun run sprites` | Rebuilds the PNG files from `src/sprites/` |
 | `bun run test` | Unit tests, with an 80 % coverage threshold |
+| `bun run check:tests` | The share of each kind of test, and that no module or checkpoint lacks tests |
 | `bun run test:integration` | The verifier against the real compiler |
 | `bun run test:e2e` | Browser tests. Needs a build and `bunx playwright install chromium` |
 | `bun run check:links` | Every link and anchor in `dist/`. Needs a build and network access |
@@ -131,8 +132,9 @@ Smaller tasks are in the [task list](TASK_LIST.md).
 
 1. Create a branch from `main`, such as `feature/short-name`.
 2. Make your change. The [content guide](docs/content-guide.md) explains how to add levels and challenges.
-3. Run the [checks](docs/testing.md#before-merging).
-4. Use [Conventional Commits](https://www.conventionalcommits.org/) and open a pull request to `main`. The same checks run there.
+3. Add tests for every behavior you add or change, following the [testing rules](docs/testing.md#rules).
+4. Run the [checks](docs/testing.md#before-merging).
+5. Use [Conventional Commits](https://www.conventionalcommits.org/) and open a pull request to `main`. The same checks run there.
 
 Did you get stuck on a level, or was an explanation confusing? That is useful too: open an issue with the level number and the answer you expected.
 
