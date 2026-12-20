@@ -2,51 +2,61 @@
 
 Static web game, in Spanish, that teaches Rust to people who already program. Every challenge adds a piece to a terminal dungeon crawler that the player ends up running locally.
 
-Current scope: screen 0 (installation), World 1 with its boss, world map and progress.
+**Current scope:** screen 0 (installation), World 1 (10 levels and a three-phase boss), world map and saved progress.
 
-## Run it
+The site never runs Rust, but the build does: every output and compiler error on screen comes from the real compiler. If the content and the compiler disagree, the build fails.
 
-Requires Node >= 22.23.4, [Bun](https://bun.sh/) as package manager and [rustup](https://rust-lang.org/tools/install/). The pinned toolchain in `rust-toolchain.toml` is installed on first use.
+## Quick start
+
+You need Node >= 22.23.4, [Bun](https://bun.sh/) and [rustup](https://rust-lang.org/tools/install/). The Rust version pinned in `rust-toolchain.toml` is installed on first use.
 
 ```sh
 bun install
-bun run dev          # verifies the Rust content, then starts Astro
-bun run build        # verify + astro check + static site in dist/
-bun run preview
+bun run dev
 ```
 
-After editing Rust, lessons or challenges while `dev` is running, run `bun run verify` again.
+## Commands
 
-Bun only installs packages and launches scripts. The scripts, the tests and Astro run on Node, so use `bun run test`, not `bun test`.
-
-| Command | What it checks |
+| Command | What it does |
 |---|---|
-| `bun run verify` | Compiles and runs all Rust, runs `cargo test`, and compares it with the content |
-| `bun run test` | Unit tests of all pure logic, with an 80 % coverage threshold |
-| `bun run test:integration` | The verifier against the real compiler, including sabotaged content |
-| `bun run test:e2e` | Full playthrough, keyboard, storage, axe, overflow (needs a build and `bunx playwright install chromium`) |
-| `bun run check:links` | Every internal and external link and anchor in `dist/` |
+| `bun run dev` | Builds sprites, verifies the Rust content and starts Astro |
+| `bun run build` | Same checks, then `astro check`, then the static site in `dist/` |
+| `bun run preview` | Serves `dist/` |
+| `bun run verify` | Checks lessons and challenges against the compiler. Run it again after editing content while `dev` is running |
+| `bun run sprites` | Rebuilds the PNG files from `src/sprites/` |
+| `bun run test` | Unit tests, with an 80 % coverage threshold |
+| `bun run test:integration` | The verifier against the real compiler |
+| `bun run test:e2e` | Browser tests. Needs a build and `bunx playwright install chromium` |
+| `bun run check:links` | Every link and anchor in `dist/`. Needs a build and network access |
 
-## Layout
+Bun installs packages and launches scripts; everything else runs on Node. Use `bun run test`, not `bun test`, which starts Bun's own test runner.
 
-- `rust/snippets/`: one `.rs` file per example and challenge. Some fail on purpose.
-- `rust/checkpoints/`: the dungeon crawler after each level, one crate each, with tests.
-- `scripts/lib/`: pure logic used by the scripts in `scripts/`.
-- `scripts/verify-rust.ts`: the only source of outputs and compiler errors shown on the site. Writes `src/generated/rust.json` and `CONCEPTS.md`.
-- `src/content/`: lessons (MDX), challenges and worlds (YAML), validated by `schema.ts`.
-- `src/data/concepts.ts`: concepts and how to detect their use in code.
-- `src/islands/`: vanilla TypeScript custom elements, the only client-side JavaScript.
-- `src/sprites/`: text grids converted to PNG using `src/data/palette.ts`.
+## Project layout
 
-## Writing a challenge
+| Path | Contents |
+|---|---|
+| `rust/snippets/` | One `.rs` file per example and challenge. Some fail on purpose |
+| `rust/checkpoints/` | The dungeon crawler after each level, one crate each, with tests |
+| `scripts/` | Build scripts. Their logic lives in `scripts/lib/` |
+| `src/content/` | Lessons (MDX), challenges and worlds (YAML), and their schema |
+| `src/data/` | Concepts taught and color palette |
+| `src/islands/` | The only client-side JavaScript: vanilla TypeScript custom elements |
+| `src/lib/` | Pure logic shared by pages, islands and scripts |
+| `src/sprites/` | Pixel art as text grids |
+| `tests/` | `unit/`, `integration/` and `e2e/` |
 
-Create `rust/snippets/challenges/<id>.rs` and `src/content/challenges/<id>.yaml`.
+Generated, not versioned: `src/generated/`, `public/sprites/` and `dist/`. `CONCEPTS.md` is also generated, but it is versioned so that curriculum changes show up in reviews.
 
-- Lines the player can pick end with `//@name`.
-- Gaps are written around their solution: `/*<name*/solution/*>*/`.
-- Never write the correct output: mark the option `correct: true` and the compiler fills it in.
-- Every wrong option needs a `misconception`. In gap challenges each one is compiled, and the build fails if it also works.
+## Documentation
+
+- [Architecture](docs/architecture.md): how the build and the game work.
+- [Content guide](docs/content-guide.md): writing lessons, challenges and checkpoints.
+- [Art and interface](docs/art-and-interface.md): sprites, palette, pixel rules and accessibility.
+- [Testing](docs/testing.md): what each suite covers and what none does.
+- [Decisions](docs/decisions.md): why things are the way they are.
+- [Concepts](CONCEPTS.md): where each Rust concept is introduced.
+- [Task list](TASK_LIST.md) and [credits](CREDITS.md).
 
 ## Deploying
 
-`dist/` is plain static files meant to be served from the domain root. The build machine needs Rust.
+`dist/` is plain static files. Serve it from the root of a domain: links are absolute, so a subfolder will not work. The machine that runs the build needs Rust.
