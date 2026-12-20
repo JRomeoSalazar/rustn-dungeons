@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { LEVELS, seedLevels, setStorage, solveLevel, STORAGE_KEY } from './helpers.ts';
 
-const PAGES = ['/', '/mapa/', '/victoria/', '/creditos/', '/no-existe/', ...LEVELS.map((id) => `/nivel/${id}/`)];
+const PAGES = ['/', '/mapa/', '/victoria/', '/acerca/', '/no-existe/', ...LEVELS.map((id) => `/nivel/${id}/`)];
 
 test('se juega de la portada a la victoria y el progreso queda guardado', async ({ page }) => {
   const errors: string[] = [];
@@ -89,7 +89,7 @@ test('un nivel se supera solo con el teclado', async ({ page }) => {
 
 test('borrar la partida pide confirmación', async ({ page }) => {
   await seedLevels(page, ['0-0']);
-  await page.goto('/creditos/');
+  await page.goto('/acerca/');
   await page.getByRole('button', { name: 'Borrar la partida' }).click();
   await expect(page.locator('[data-done]')).toHaveText('1');
   await page.getByRole('button', { name: 'Sí, borrar mi partida' }).click();
@@ -103,6 +103,9 @@ test('todas las páginas son accesibles, caben en la pantalla y respetan el movi
   await seedLevels(page, LEVELS.slice(0, -1));
   for (const path of PAGES) {
     await page.goto(path);
+    const about = page.locator('footer').getByRole('link', { name: 'Aviso, licencias y créditos' });
+    await expect.soft(about, `${path} no enlaza al aviso`).toHaveAttribute('href', '/acerca/');
+    await expect.soft(page.locator('footer')).toContainText('no oficial');
     // Se revela todo lo oculto para revisar también pistas, recompensas y avisos.
     await page.locator('main').evaluate((main) => {
       for (const element of main.querySelectorAll('[hidden]')) element.removeAttribute('hidden');

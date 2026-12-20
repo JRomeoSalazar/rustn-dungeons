@@ -30,7 +30,7 @@ It collects every problem before failing and writes nothing if there is one. The
 | `/` | `src/pages/index.astro` |
 | `/mapa/` | `src/pages/mapa.astro` |
 | `/nivel/<id>/` | `src/pages/nivel/[id].astro`, for screen 0, levels and the boss |
-| `/victoria/`, `/creditos/`, `404` | Files with the same name |
+| `/victoria/`, `/acerca/`, `404` | Files with the same name |
 
 A level page renders the lesson, all challenge steps with their answers and feedback, and the checkpoint. Everything is in the HTML from the start, partly hidden.
 
@@ -49,7 +49,7 @@ Vanilla custom elements in `src/islands/`. They add behavior to HTML that Astro 
 
 ## Progress
 
-Stored in `localStorage` under `rust-n-goblins:progress`:
+Stored in `localStorage` under `rustn-dungeons:progress`:
 
 ```json
 { "version": 1, "lessons": { "1-1": { "completed": true, "attempts": 2, "xp": 60 } } }

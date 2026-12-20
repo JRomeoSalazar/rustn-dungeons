@@ -1,4 +1,4 @@
-# Rust'n Goblins
+# Rust'n Dungeons
 
 Static Astro game, in Spanish, that teaches Rust. Start with [README.md](README.md); details are in [docs/](docs/).
 

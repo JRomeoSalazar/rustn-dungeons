@@ -4,7 +4,7 @@ The site must look and play like an original 8/16-bit game, not like documentati
 
 ## Originality
 
-Characters, sprites, names and texts are original, and nothing may evoke a specific game. Third-party assets must be CC0 or CC-BY and be listed both in `CREDITS.md` and in `src/pages/creditos.astro`. Ask before using an OFL font.
+Characters, sprites, names and texts are original, and nothing may evoke a specific game. Third-party assets must be CC0 or CC-BY and be listed both in `CREDITS.md` and in `src/pages/acerca.astro`. Ask before using an OFL font.
 
 ## Sprites
 

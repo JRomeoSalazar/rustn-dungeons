@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "rust-n-goblins",
+      "name": "rustn-dungeons",
       "dependencies": {
         "@astrojs/mdx": "^8.2.0",
         "astro": "^7.5.2",

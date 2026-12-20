@@ -1,6 +1,6 @@
 import { emptyProgress, parseProgress, type Progress } from '../lib/progress.ts';
 
-const STORAGE_KEY = 'rust-n-goblins:progress';
+const STORAGE_KEY = 'rustn-dungeons:progress';
 export const PROGRESS_EVENT = 'progress-change';
 
 /** El navegador puede negar el almacenamiento (modo privado, cookies bloqueadas). */

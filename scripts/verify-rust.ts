@@ -80,7 +80,7 @@ async function buildCheckpoints(): Promise<Generated['checkpoints']> {
 
 /** La Pantalla 0 enseña lo que hace `cargo new` de verdad, y su código debe ser el checkpoint 0-0. */
 async function runCargoNew(): Promise<{ message: string; code: string }> {
-  const dir = await mkdtemp(join(tmpdir(), 'goblins-new-'));
+  const dir = await mkdtemp(join(tmpdir(), 'rustn-dungeons-new-'));
   try {
     const active = (await run('rustup', ['show', 'active-toolchain'])).stdout.split(' ')[0] ?? '';
     const result = await run('cargo', ['new', 'dungeon'], { cwd: dir, env: { RUSTUP_TOOLCHAIN: active } });

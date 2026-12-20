@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export const STORAGE_KEY = 'rust-n-goblins:progress';
+export const STORAGE_KEY = 'rustn-dungeons:progress';
 export const LEVELS = ['0-0', ...Array.from({ length: 11 }, (_, i) => `1-${i + 1}`)];
 
 const done = { completed: true, attempts: 1, xp: 100 };

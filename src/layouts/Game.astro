@@ -18,7 +18,7 @@ const tokens = Object.values(palette).map(({ name, hex }) => `--${name}:${hex}`)
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · Rust'n Goblins</title>
+    <title>{title} · Rust'n Dungeons</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content={palette.k.hex} />
     <link rel="icon" href="/sprites/favicon.png" type="image/png" />
@@ -41,7 +41,8 @@ const tokens = Object.values(palette).map(({ name, hex }) => `--${name}:${hex}`)
       <slot />
     </main>
     <footer>
-      <a href="/creditos/">Créditos</a>
+      <p>Proyecto educativo no oficial, sin relación con la Rust Foundation.</p>
+      <a href="/acerca/">Aviso, licencias y créditos</a>
     </footer>
     <noscript><p class="noscript">Los retos y el progreso necesitan JavaScript. Las explicaciones se leen sin él.</p></noscript>
     <script>

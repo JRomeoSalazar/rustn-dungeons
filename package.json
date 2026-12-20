@@ -1,7 +1,8 @@
 {
-  "name": "rust-n-goblins",
+  "name": "rustn-dungeons",
   "version": "0.1.0",
   "private": true,
+  "license": "(MIT OR Apache-2.0)",
   "type": "module",
   "packageManager": "bun@1.4.4",
   "engines": {

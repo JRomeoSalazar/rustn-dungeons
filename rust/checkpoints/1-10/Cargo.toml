@@ -3,3 +3,4 @@ name = "dungeon-1-10"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+license.workspace = true

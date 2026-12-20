@@ -1,13 +1,13 @@
 <div align="center">
 
-# Rust'n Goblins
+# Rust'n Dungeons
 
 **Learn Rust by fighting goblins who keep everything they touch.**
 
 A retro web game, in Spanish, for people who already program.<br>
 Each level you beat adds a piece to a dungeon crawler that ends up running in your own terminal.
 
-[![Rust 1.100.1](https://img.shields.io/badge/Rust-1.100.1-a33b22?logo=rust&logoColor=white)](rust-toolchain.toml)
+[![Rust 1.100.1](https://img.shields.io/badge/Rust-1.100.1-a33b22)](rust-toolchain.toml)
 [![Astro 7](https://img.shields.io/badge/Astro-7-51303a?logo=astro&logoColor=white)](https://astro.build/)
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-1d4c5c?logo=typescript&logoColor=white)](tsconfig.json)
 [![Bun 1.4](https://img.shields.io/badge/Bun-1.4-2f1c31?logo=bun&logoColor=white)](https://bun.sh/)
@@ -19,6 +19,15 @@ Each level you beat adds a piece to a dungeon crawler that ends up running in yo
 [Quick start](#quick-start) · [Features](#features) · [Commands](#commands) · [Documentation](#documentation) · [Contributing](#contributing)
 
 </div>
+
+## Aviso
+
+> Rust'n Dungeons es un proyecto educativo independiente y no oficial. No está
+> afiliado, patrocinado ni respaldado por la Rust Foundation ni por el Proyecto Rust.
+> "Rust" es una marca de la Rust Foundation y se usa aquí solo para referirse al
+> lenguaje de programación.
+
+*In English: Rust'n Dungeons is an independent, unofficial educational project. It is not affiliated with, sponsored or endorsed by the Rust Foundation or the Rust Project. "Rust" is a trademark of the Rust Foundation, used here only to refer to the programming language.*
 
 ## About
 
@@ -128,6 +137,13 @@ Did you get stuck on a level, or was an explanation confusing? That is useful to
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by default. The Public Pixel font is [CC0](https://creativecommons.org/publicdomain/zero/1.0/); see the [credits](CREDITS.md).
+Copyright (c) 2026 Jorge Romeo. Each kind of content has its own license:
 
-Rust is a trademark of the Rust Foundation. This project is not affiliated with or endorsed by it.
+| Content | License |
+|---|---|
+| **Code:** website, scripts, all Rust files and `docs/` | [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), at your option |
+| **Lessons:** texts, explanations and exercises in `src/content/` | [CC BY-SA 4.0](LICENSE-CONTENT) |
+| **Own assets:** sprites and screenshots | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) |
+| **Third-party assets** | CC0 or CC-BY, listed in the [credits](CREDITS.md) |
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as MIT OR Apache-2.0, without any additional terms or conditions.

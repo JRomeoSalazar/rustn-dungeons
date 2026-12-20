@@ -40,7 +40,7 @@ test('rechaza una opción "incorrecta" que también resuelve el reto', async () 
 });
 
 test('el build se detiene si el contenido real deja de cuadrar', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'goblins-sabotage-'));
+  const dir = await mkdtemp(join(tmpdir(), 'rustn-dungeons-sabotage-'));
   const skipped = new Set(['target', 'generated', 'node_modules']);
   try {
     for (const path of ['rust', 'scripts', 'src', 'package.json', 'rust-toolchain.toml']) {

@@ -56,7 +56,7 @@ export interface CompileResult {
 
 /** Compila un programa de un solo fichero y, si puede, lo ejecuta. */
 export async function compileAndRun(code: string): Promise<CompileResult> {
-  const dir = await mkdtemp(join(tmpdir(), 'goblins-'));
+  const dir = await mkdtemp(join(tmpdir(), 'rustn-dungeons-'));
   try {
     await mkdir(join(dir, 'src'));
     await writeFile(join(dir, 'src/main.rs'), `${code}\n`);

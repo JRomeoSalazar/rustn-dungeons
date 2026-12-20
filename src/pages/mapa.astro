@@ -12,7 +12,7 @@ const worlds = (await getCollection('worlds')).sort((a, b) => a.data.order - b.d
 const lessons = await getLessons();
 ---
 
-<Game title="Mapa" description="Mapa de mundos de Rust'n Goblins y tu progreso en la Mina de Óxido.">
+<Game title="Mapa" description="Mapa de mundos de Rust'n Dungeons y tu progreso en la Mina de Óxido.">
   <h1 class="screen-title">Mapa de mundos</h1>
   {
     worlds.map((world) =>
