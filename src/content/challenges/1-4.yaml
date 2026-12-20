@@ -1,0 +1,40 @@
+type: gaps
+title: La fórmula del golpe
+prompt: Completa la función para que el programa diga cuánta vida quitas.
+gaps:
+  - id: params
+    label: Parámetros
+    options:
+      - text: 'attack: i32, defense: i32'
+        correct: true
+        feedback: 'Primero el nombre y luego el tipo, uno por uno.'
+      - text: attack, defense
+        misconception: Cree que los tipos de los parámetros son opcionales, como en PHP o JS
+        feedback: 'En `let` Rust deduce el tipo. En los parámetros es obligatorio: son el contrato de la función.'
+      - text: 'attack, defense: i32'
+        misconception: Cree que un tipo final se aplica a todos los parámetros
+        feedback: 'Cada parámetro lleva su propio tipo. `attack` se ha quedado sin el suyo.'
+  - id: body
+    label: Cuerpo
+    options:
+      - text: attack - defense
+        correct: true
+        feedback: 'La última expresión, sin `;`, es lo que devuelve la función.'
+      - text: attack - defense;
+        misconception: Cree que el punto y coma final es decorativo
+        feedback: 'El `;` tira el valor. La función prometió un `i32` y no devuelve nada.'
+      - text: let damage = attack - defense;
+        misconception: Cree que se devuelve la última variable calculada
+        feedback: '`let` guarda el valor, pero no lo devuelve. Faltaría una última línea con `damage`.'
+why:
+  question: ¿Qué cambia exactamente al poner `;` detrás de la última expresión?
+  options:
+    - text: 'Pasa a ser una sentencia: su valor se descarta y la función no devuelve nada útil.'
+      correct: true
+      feedback: 'Exacto. En Rust el `;` tiene significado: separa «calcula esto» de «esto es el resultado».'
+    - text: 'Nada: es una cuestión de estilo, como en JavaScript.'
+      misconception: Traslada la inserción automática de punto y coma de JS
+      feedback: 'En JavaScript casi siempre da igual. En Rust cambia lo que vale el bloque.'
+    - text: 'La función devuelve `null` y el fallo aparece cuando usas el resultado.'
+      misconception: Espera un null implícito como en PHP
+      feedback: 'Rust no tiene `null`. El compilador ve que el tipo prometido no coincide y se detiene ahí.'

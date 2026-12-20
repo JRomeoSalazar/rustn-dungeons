@@ -1,0 +1,41 @@
+type: error
+title: 'Fase 2: la trampa del pasillo'
+prompt: Solo hay un uso del farol y, aun así, no compila. ¿Qué línea señala el compilador?
+lines:
+  - marker: create
+    misconception: Cree que falta mut para usarlo dentro de un bucle
+    feedback: 'Es correcta. `mut` no evitaría que el farol se entregue.'
+  - marker: loop
+    misconception: Cree que el bucle no puede acceder a variables externas
+    feedback: 'El bucle puede ver `lantern` sin problema. Piensa qué ocurre en la segunda vuelta.'
+  - marker: pay
+    correct: true
+    feedback: 'Aquí es. En la primera vuelta funciona. En la segunda ya no queda farol.'
+  - marker: param
+    misconception: Cree que una función no puede recibir un String sin devolverlo
+    feedback: 'Es válida: una función puede quedarse con lo que recibe. El problema está en quien llama.'
+options:
+  - code: E0382
+    text: Usas un valor que ya se movió
+    correct: true
+    feedback: 'Sí: *value moved here, in previous iteration of loop*. Se movió en la vuelta anterior.'
+  - code: E0425
+    text: Esa variable no existe en este ámbito
+    misconception: Cree que las variables externas no se ven dentro del bucle
+    feedback: '`lantern` se creó en `main` y el bucle está dentro de `main`. El nombre se ve perfectamente.'
+  - code: E0308
+    text: El tipo del argumento no coincide
+    misconception: Cree que el tipo del argumento es texto fijo y no String
+    feedback: '`lantern` es `String` y `pay_toll` pide `String`. Los tipos encajan.'
+why:
+  question: ¿Qué cambio respeta las reglas y deja pagar en las dos puertas?
+  options:
+    - text: 'Pasar `lantern.clone()`: cada puerta se queda con su propio duplicado.'
+      correct: true
+      feedback: 'Funciona, y el coste está a la vista. En el Mundo 2 verás cómo prestar sin duplicar.'
+    - text: 'Declarar `let mut lantern`, para que se pueda usar varias veces.'
+      misconception: Cree que mut permite reutilizar un valor movido
+      feedback: '`mut` permite cambiar el valor, no tenerlo después de entregarlo.'
+    - text: 'Quitar el `println!` de `pay_toll`, que es quien gasta el farol.'
+      misconception: Atribuye el move a println!
+      feedback: '`println!` solo mira. El farol se entrega en la llamada, haga lo que haga la función.'

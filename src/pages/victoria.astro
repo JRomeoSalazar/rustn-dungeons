@@ -1,0 +1,37 @@
+---
+import Scene from '../components/Scene.astro';
+import Sprite from '../components/Sprite.astro';
+import Game from '../layouts/Game.astro';
+---
+
+<Game title="Fuera de la mina" description="Has superado la Mina de Óxido.">
+  <h1 class="screen-title">Fuera de la mina</h1>
+  <Scene>
+    <Sprite name="tuerca" animated class="at hero" />
+    <Sprite name="cofre" class="at door" />
+    <Sprite name="estrella" class="at foe" />
+  </Scene>
+  <section class="panel paper">
+    <h2>Lo que ya es tuyo</h2>
+    <ul>
+      <li>Un dungeon crawler que compila y se juega en tu terminal.</li>
+      <li>El modelo de Rust: cada valor tiene una dueña, y moverlo la cambia.</li>
+      <li>El criterio para elegir entre mover, copiar y clonar.</li>
+    </ul>
+    <h2>Prueba a romperlo</h2>
+    <ul>
+      <li>Sube la vida del Recaudador y busca con qué órdenes se le gana.</li>
+      <li>Añade una cuarta sala. ¿Aguanta Tuerca sin descansar?</li>
+      <li>
+        Usa <code>weapon</code> justo después de llamar a <code>fight_boss</code>. Intenta predecir el error antes de compilar.
+      </li>
+    </ul>
+    <h2>Y después</h2>
+    <p>
+      Entregar y recoger cada valor cansa. El siguiente paso es prestarlo, y está en <a
+        href="https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html#references-and-borrowing">Referencias y préstamos</a
+      >, del Book.
+    </p>
+    <a class="button" href="/mapa/">Volver al mapa</a>
+  </section>
+</Game>

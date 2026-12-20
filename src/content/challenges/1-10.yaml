@@ -1,0 +1,40 @@
+type: gaps
+title: La lupa del tasador
+prompt: El tasador examina tu sierra y debes conservarla. Completa los dos lados del trato.
+gaps:
+  - id: call
+    label: Llamada
+    options:
+      - text: let tool = inspect(tool);
+        correct: true
+        feedback: 'Entregas la sierra y recoges la que vuelve con el mismo nombre.'
+      - text: inspect(tool);
+        misconception: Cree que la función trabaja sobre una referencia y tool sigue siendo suya
+        feedback: '`tool` se movió a la función y nadie recoge lo que devuelve. Después ya no puedes usarla.'
+      - text: tool = inspect(tool);
+        misconception: Cree que se puede reasignar sin mut
+        feedback: 'Recoger está bien, pero `tool` no es `mut` y no admite otra asignación. Con `let` la vuelves a crear.'
+  - id: back
+    label: Final de inspect
+    options:
+      - text: item
+        correct: true
+        feedback: 'Como última expresión, `item` sale de la función y vuelve con quien llamó.'
+      - text: item;
+        misconception: Olvida que el punto y coma descarta el valor
+        feedback: 'El `;` descarta `item`: se libera aquí y la función no devuelve el `String` prometido.'
+      - text: '// nada: quien llama ya la tiene'
+        misconception: Cree que quien llama conserva el valor tras pasarlo
+        feedback: 'Quien llama la entregó. Si `inspect` no la devuelve, la sierra se destruye en la `}`.'
+why:
+  question: 'Si `inspect` recibiera un `i32`, no haría falta devolverlo. ¿Qué cambia?'
+  options:
+    - text: 'Un `i32` se copia al llamar y quien llama conserva el suyo; un `String` se mueve.'
+      correct: true
+      feedback: 'Exacto. Pasar un argumento sigue las mismas reglas que una asignación con `let`.'
+    - text: 'Las funciones reciben los números por valor y los textos por referencia.'
+      misconception: Aplica el modelo de paso de objetos de JS
+      feedback: 'Aquí no hay referencias. El `String` también va por valor, y por eso cambia de dueña.'
+    - text: 'Los números son globales mientras dura la función.'
+      misconception: Confunde copia con visibilidad
+      feedback: 'Nada se vuelve global. La función recibe su propia copia del número.'

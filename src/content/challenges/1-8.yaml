@@ -1,0 +1,44 @@
+type: error
+title: El cofre vacío
+prompt: Alguien ha cogido la llave inglesa. ¿Dónde se queja el compilador?
+lines:
+  - marker: create
+    misconception: Cree que un valor que se va a mover debe declararse con mut
+    feedback: 'Es correcta. Mover un valor no lo modifica, así que no hace falta `mut`.'
+  - marker: move
+    misconception: Cree que mover es el error en sí
+    feedback: 'Mover es legal. El problema es usar después la variable que se quedó sin nada.'
+  - marker: use-hand
+    misconception: Cree que el valor sigue perteneciendo a la variable original
+    feedback: '`hand` es la nueva dueña, así que puede usarlo.'
+  - marker: use-chest
+    correct: true
+    feedback: 'Aquí es. `chest` entregó su valor dos líneas antes.'
+options:
+  - code: E0382
+    text: Usas un valor que ya se ha movido
+    correct: true
+    feedback: 'Eso es. El mensaje original dice *borrow of moved value*: intentas leer algo que ya se fue.'
+  - code: E0425
+    text: Esa variable no existe en este ámbito
+    misconception: Cree que mover elimina la variable del ámbito
+    feedback: 'El nombre `chest` sigue en su ámbito y el compilador lo conoce. Lo que ya no tiene es valor.'
+  - code: E0384
+    text: Asignas dos veces a una variable inmutable
+    misconception: Cree que el move modifica la variable de origen
+    feedback: 'Nadie reasigna `chest`. Perder el valor por un move no cuenta como modificarla.'
+why:
+  question: ¿Por qué Rust invalida `chest` en vez de dejar las dos variables?
+  options:
+    - text: 'Porque cada valor tiene una sola dueña: con dos, la misma memoria se liberaría dos veces.'
+      correct: true
+      feedback: 'Exacto. Una dueña, una liberación. Ese es el trato que sustituye al recolector de basura.'
+    - text: 'Porque `hand = chest` copió el texto entero y borró el original.'
+      misconception: Cree que mover es copiar y borrar
+      feedback: 'El texto ni se copia ni se toca. Solo cambia quién responde de él, y por eso es barato.'
+    - text: 'Porque `hand` apunta a `chest` y no se puede leer mientras tanto.'
+      misconception: Interpreta el move como un alias o referencia
+      feedback: 'Eso sería compartir, como con los objetos de PHP o JS. Aquí `hand` no depende de `chest` para nada.'
+    - text: 'Porque `println!` de la línea anterior ya gastó el valor.'
+      misconception: Cree que println! consume sus argumentos
+      feedback: '`println!` mira sin quedarse con nada. Quien se llevó el valor fue `let hand = chest`.'

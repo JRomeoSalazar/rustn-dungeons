@@ -1,0 +1,30 @@
+---
+import Scene from '../components/Scene.astro';
+import Sprite from '../components/Sprite.astro';
+import Game from '../layouts/Game.astro';
+import { getLessons } from '../lib/content.ts';
+
+const lessons = await getLessons();
+---
+
+<Game title="Aprende Rust jugando" description="Aprende Rust bajando a una mina llena de goblins. Para quien ya programa en otro lenguaje.">
+  <div class="title-screen">
+    <h1 class="logo"><span>Rust'n</span> <span>Dungeons</span></h1>
+    <Scene tall>
+      <Sprite name="farol-suelo" class="at lamp" />
+      <Sprite name="tuerca" animated class="at hero" />
+      <Sprite name="goblin" animated class="at foe-a" />
+      <Sprite name="goblin" animated class="at foe-b" />
+      <Sprite name="puerta" class="at door" />
+    </Scene>
+    <p class="pitch">Los goblins se quedan con todo lo que tocan. Para recuperarlo tendrás que aprender Rust.</p>
+    <continue-link data-order={lessons.map((l) => l.id).join(' ')}>
+      <a class="button big" href={`/nivel/${lessons[0]!.id}/`}>Empezar</a>
+    </continue-link>
+    <p class="note">Para quien ya programa. Cada reto que superas añade una pieza a un juego de terminal que acabarás teniendo en tu ordenador.</p>
+  </div>
+</Game>
+
+<script>
+  import '../islands/continue-link.ts';
+</script>

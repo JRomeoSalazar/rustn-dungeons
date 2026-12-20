@@ -1,0 +1,28 @@
+---
+world: mina
+order: 10
+kind: level
+title: 'La forja hambrienta'
+summary: 'Ownership al llamar y devolver'
+hook: 'La forja pide tu arma. La pregunta es si te la va a devolver.'
+introduces: [ownership-fn]
+links:
+  - { label: 'Ownership y funciones', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-and-functions' }
+  - { label: 'Valores de retorno y ámbito', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#return-values-and-scope' }
+challenges: ['1-10']
+checkpoint: '1-10'
+checkpointNote: '`forge` se queda con el arma del cofre y entrega otra mejor.'
+---
+Pasar un valor a una función es como asignarlo: un `i32` se copia y un `String` **se mueve**. La función pasa a ser la dueña:
+
+<Snippet id="1-10/consume" />
+
+`rope` entra en `burn`, y al llegar a la `}` de `burn` se libera. Quien llama ya no la tiene.
+
+Si la función debe devolverla, la devuelve **de verdad**, con su valor de retorno. Y quien llama tiene que recogerla:
+
+<Snippet id="1-10/give-back" />
+
+Fíjate en el shadowing: `let blade = sharpen(blade)` entrega la vieja y estrena la nueva con el mismo nombre.
+
+¿Resulta pesado entregar y recoger cada vez? Sí. El Mundo 2 existe para resolverlo.

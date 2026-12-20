@@ -1,0 +1,65 @@
+---
+import { Code } from 'astro:components';
+import type { ComponentProps } from 'astro/types';
+
+interface LineChoice {
+  line: number;
+  inputId: string;
+  name: string;
+  correct: boolean;
+}
+
+interface Props {
+  code: string;
+  label: string;
+  /** Líneas nuevas respecto al nivel anterior. */
+  added?: Set<number>;
+  errorLine?: number | undefined;
+  lineChoices?: LineChoice[];
+  /** Marcador en el código → id y nombre visible del hueco. */
+  slots?: { token: string; id: string; label: string }[];
+}
+
+const { code, label, added, errorLine, lineChoices = [], slots = [] } = Astro.props;
+
+type Transformer = NonNullable<ComponentProps<typeof Code>['transformers']>[number];
+
+const decorate: Transformer = {
+  pre(node) {
+    node.properties['aria-label'] = label;
+    node.properties.role = 'group';
+  },
+  line(node, line) {
+    node.properties['data-line'] = line;
+    if (added?.has(line)) this.addClassToHast(node, 'added');
+    if (line === errorLine) this.addClassToHast(node, 'has-error');
+    const choice = lineChoices.find((c) => c.line === line);
+    if (!choice) return;
+    node.tagName = 'label';
+    this.addClassToHast(node, 'choice');
+    node.children.unshift({
+      type: 'element',
+      tagName: 'input',
+      properties: {
+        type: 'radio',
+        id: choice.inputId,
+        name: choice.name,
+        value: String(line),
+        'aria-label': `Línea ${line}: ${code.split('\n')[line - 1]?.trim()}`,
+        ...(choice.correct ? { 'data-correct': '' } : {}),
+      },
+      children: [],
+    });
+  },
+  postprocess(html) {
+    return slots.reduce(
+      (out, slot) => out.replace(slot.token, `<span class="slot" data-slot="${slot.id}">${slot.label}</span>`),
+      html,
+    );
+  },
+};
+---
+
+<div class:list={['code', { choices: lineChoices.length > 0 }]}>
+  <Code code={code} lang="rust" theme="css-variables" transformers={[decorate]} />
+</div>

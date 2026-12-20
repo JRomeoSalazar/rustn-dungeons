@@ -1,0 +1,28 @@
+---
+world: mina
+order: 3
+kind: level
+title: 'La balanza del tasador'
+summary: 'Tipos y conversiones explícitas'
+hook: 'El tasador de la mina pesa monedas enteras y suerte con decimales. Nunca las mezcla sin avisar.'
+introduces: [types, cast]
+links:
+  - { label: 'Tipos de datos', url: 'https://doc.rust-lang.org/book/ch03-02-data-types.html#data-types' }
+  - { label: 'Operaciones numéricas', url: 'https://doc.rust-lang.org/book/ch03-02-data-types.html#numeric-operations' }
+challenges: ['1-3']
+checkpoint: '1-3'
+checkpointNote: 'Cada variable lleva su tipo. `loot as i32` descarta los decimales del botín.'
+---
+Cada variable tiene un tipo fijo, conocido al compilar. Casi siempre Rust lo deduce, pero puedes escribirlo tras dos puntos:
+
+<Snippet id="1-3/types" />
+
+`i32` es un entero con signo, `f64` un número con decimales, `bool` es `true` o `false` y `char` es un solo carácter entre comillas simples.
+
+PHP y JavaScript convierten tipos por su cuenta: `"12"` puede acabar siendo `12`. **Rust no convierte nunca a tus espaldas:**
+
+<Snippet id="1-3/mismatch" />
+
+Tampoco entre números. Para pasar de uno a otro lo pides con `as`. De `f64` a `i32` se pierden los decimales, y queda escrito en el código:
+
+<Snippet id="1-3/cast" />

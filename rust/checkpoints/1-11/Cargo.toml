@@ -1,0 +1,6 @@
+[package]
+name = "dungeon-1-11"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true

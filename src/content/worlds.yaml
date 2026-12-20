@@ -1,0 +1,30 @@
+mina:
+  order: 1
+  name: La Mina de Óxido
+  topics: Lo mínimo de Rust y ownership
+  playable: true
+mercado:
+  order: 2
+  name: El Mercado de Prestado
+  topics: Borrowing, slices y structs
+  playable: false
+archivo:
+  order: 3
+  name: El Archivo de las Formas
+  topics: Enums, match y colecciones
+  playable: false
+puente:
+  order: 4
+  name: El Puente que Falla
+  topics: Result, el operador ? y módulos
+  playable: false
+torre:
+  order: 5
+  name: La Torre de los Rasgos
+  topics: Genéricos, traits, closures e iteradores
+  playable: false
+taller:
+  order: 6
+  name: El Último Taller
+  topics: Tests y Cargo a fondo
+  playable: false

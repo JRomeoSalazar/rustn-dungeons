@@ -1,0 +1,48 @@
+---
+import Game from '../layouts/Game.astro';
+---
+
+<Game title="Acerca del proyecto" description="Aviso legal, licencias, créditos y opciones de la partida de Rust'n Dungeons.">
+  <h1 class="screen-title">Acerca del proyecto</h1>
+  <section class="panel paper">
+    <h2>Aviso</h2>
+    <p>
+      Rust'n Dungeons es un proyecto educativo independiente y no oficial. No está afiliado, patrocinado ni respaldado por la Rust
+      Foundation ni por el Proyecto Rust. "Rust" es una marca de la Rust Foundation y se usa aquí solo para referirse al lenguaje de
+      programación.
+    </p>
+    <h2>Licencias</h2>
+    <p>© 2026 Jorge Romeo. Puedes reutilizar este proyecto con las condiciones de cada licencia:</p>
+    <ul>
+      <li>
+        Código de la web y del juego de terminal: <a href="https://opensource.org/license/mit">MIT</a> o <a
+          href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a
+        >, la que prefieras.
+      </li>
+      <li>
+        Textos, explicaciones y ejercicios: <a href="https://creativecommons.org/licenses/by-sa/4.0/legalcode">CC BY-SA 4.0</a>.
+      </li>
+      <li>Sprites e imágenes propias: <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>.</li>
+    </ul>
+    <h2>Créditos</h2>
+    <p>Textos, retos, personajes, sprites y código son originales.</p>
+    <ul>
+      <li>
+        Tipografía <a href="https://ggbot.itch.io/public-pixel-font">Public Pixel Font</a>, de GGBotNet. Licencia <a
+          href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a
+        >, sin cambios.
+      </li>
+    </ul>
+    <p>Las lecciones enlazan al <a href="https://doc.rust-lang.org/book/">libro oficial de Rust</a>.</p>
+    <h2>Tu partida</h2>
+    <p>El progreso se guarda solo en este navegador.</p>
+    <reset-progress>
+      <button type="button" class="button">Borrar la partida</button>
+      <p role="status"></p>
+    </reset-progress>
+  </section>
+</Game>
+
+<script>
+  import '../islands/continue-link.ts';
+</script>

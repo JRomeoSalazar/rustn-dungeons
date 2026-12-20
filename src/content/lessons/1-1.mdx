@@ -1,0 +1,26 @@
+---
+world: mina
+order: 1
+kind: level
+title: 'La boca de la mina'
+summary: 'main, println! y cargo run'
+hook: 'La entrada está oscura. Lo primero es que el juego sepa hablar.'
+introduces: [main, println, comments]
+links:
+  - { label: 'Anatomía de un programa', url: 'https://doc.rust-lang.org/book/ch01-02-hello-world.html#the-anatomy-of-a-rust-program' }
+  - { label: 'Compilar y ejecutar con Cargo', url: 'https://doc.rust-lang.org/book/ch01-03-hello-cargo.html#building-and-running-a-cargo-project' }
+challenges: ['1-1']
+checkpoint: '1-1'
+checkpointNote: 'Sustituye todo `src/main.rs` por este código y ejecuta `cargo run`.'
+---
+Un programa Rust empieza en `fn main()`. No hay código suelto fuera de las funciones, como sí pasa en un script de PHP.
+
+`println!` escribe texto y **añade un salto de línea**. `print!` no lo añade. Cada hueco `{}` recibe un valor, en orden.
+
+<Snippet id="1-1/print" />
+
+La `!` avisa de que es una **macro**: código que se expande al compilar. Por eso Rust puede contar los huecos antes de ejecutar nada. Si falta un valor, no hay programa:
+
+<Snippet id="1-1/missing-value" />
+
+`cargo run` compila y ejecuta en un solo paso. Si no compila, no se ejecuta ni la primera línea.

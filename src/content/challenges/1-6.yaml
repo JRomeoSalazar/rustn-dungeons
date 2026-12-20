@@ -1,0 +1,27 @@
+type: output
+title: Antorchas contadas
+prompt: Sigue el bucle paso a paso. ¿Qué imprime?
+options:
+  - correct: true
+    feedback: 'Bien trazado. En la sala 3, `break` corta antes de gastar la antorcha y de imprimir.'
+  - stdout: "Sala 1: 2 antorchas\nSala 2: 1 antorchas\nSala 3: 0 antorchas\nQuedan 0"
+    misconception: Cree que break deja terminar la vuelta actual
+    feedback: '`break` sale en el acto. Lo que queda de esa vuelta no se ejecuta.'
+  - stdout: "Sala 1: 2 antorchas\nSala 2: 1 antorchas\nQuedan 3"
+    misconception: Cree que el bloque trabaja con una copia de la variable externa
+    feedback: 'Dentro no hay `let torches`, así que no hay variable nueva. Se gasta la de fuera.'
+  - compiles: false
+    misconception: Cree que una variable externa no se puede modificar desde un bloque interior
+    feedback: 'Compila. Un bloque interior ve las variables de fuera y, si son `mut`, puede cambiarlas.'
+why:
+  question: 'El cuerpo del `for` es un bloque con su propio ámbito. ¿Qué existe todavía después del bucle?'
+  options:
+    - text: '`torches` sí y `room` no: cada variable vive en el bloque donde se creó.'
+      correct: true
+      feedback: 'Exacto. `torches` nació en `main` y `room` en el bucle. Esta idea es la base del ownership.'
+    - text: 'Las dos: `room` conserva su último valor.'
+      misconception: Espera que la variable del bucle sobreviva, como en PHP
+      feedback: 'Eso pasa en PHP. En Rust `room` desaparece con el bucle y usarla después no compila.'
+    - text: '`torches`, pero solo porque `mut` la hace visible en todo el programa.'
+      misconception: Confunde mutabilidad con visibilidad global
+      feedback: '`mut` no cambia dónde se ve una variable. `torches` sigue viva porque se creó fuera del bucle.'

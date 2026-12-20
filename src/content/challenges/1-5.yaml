@@ -1,0 +1,40 @@
+type: gaps
+title: Monedas y martillos
+prompt: Completa las dos decisiones.
+gaps:
+  - id: condition
+    label: Condición
+    options:
+      - text: gold > 0
+        correct: true
+        feedback: 'Una comparación da un `bool`, que es lo único que `if` acepta.'
+      - text: gold
+        misconception: Cree que un número distinto de cero es verdadero
+        feedback: '`gold` es un número, no un `bool`. Rust no tiene valores *truthy*: compara tú.'
+      - text: gold = 3
+        misconception: Confunde asignar con comparar, o espera que la asignación devuelva el valor
+        feedback: 'Un solo `=` asigna, y una asignación no da un `bool`. Para comparar es `==`.'
+  - id: other
+    label: Valor del else
+    options:
+      - text: '1'
+        correct: true
+        feedback: 'Las dos ramas dan un entero, así que `damage` tiene un único tipo.'
+      - text: '"poco"'
+        misconception: Cree que cada rama puede dar un tipo distinto
+        feedback: 'Una rama daría un número y la otra texto. `damage` solo puede tener un tipo.'
+      - text: 1;
+        misconception: Olvida que el punto y coma descarta el valor también en un bloque
+        feedback: 'El `;` tira el 1 y la rama se queda sin valor. Es la misma regla que en las funciones.'
+why:
+  question: ¿Por qué las dos ramas de un `if` con valor deben tener el mismo tipo?
+  options:
+    - text: Porque el tipo de la variable se fija al compilar, antes de saber qué rama se toma.
+      correct: true
+      feedback: 'Eso es. El compilador no sabe cuál se ejecutará, así que ambas tienen que servir.'
+    - text: 'Porque Rust ejecuta las dos ramas y compara los resultados.'
+      misconception: Cree que se evalúan ambas ramas
+      feedback: 'Solo se ejecuta una. Lo que se revisa de las dos es el tipo, y eso ocurre al compilar.'
+    - text: 'Porque `damage` no es `mut`; con `mut` podrían ser distintos.'
+      misconception: Cree que mut permite cambiar de tipo
+      feedback: '`mut` permite cambiar el valor, no el tipo. Con `mut` fallaría igual.'

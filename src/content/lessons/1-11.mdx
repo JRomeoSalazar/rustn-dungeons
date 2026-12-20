@@ -1,0 +1,22 @@
+---
+world: mina
+order: 11
+kind: boss
+title: 'El Recaudador'
+summary: 'Jefe: todo lo aprendido en tres fases'
+hook: '«Todo lo que me das, me lo quedo.» El Recaudador es una función que no devuelve nada.'
+introduces: [sealed]
+links:
+  - { label: 'Qué es el ownership', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#what-is-ownership' }
+  - { label: 'Control de flujo', url: 'https://doc.rust-lang.org/book/ch03-05-control-flow.html#control-flow' }
+challenges: ['boss-1', 'boss-2', 'boss-3']
+checkpoint: '1-11'
+checkpointNote: 'La partida completa. Ahora el juego te pregunta y tú respondes con el teclado.'
+---
+No hay conceptos nuevos: solo los que traes. El combate tiene tres fases y cada una mezcla varios.
+
+Un repaso antes de entrar: un `String` también se mueve cuando es el **valor de una rama**. Aquí `typed` acaba siendo de `name`, y nadie lo copia:
+
+<Snippet id="1-11/move-in-branch" />
+
+El juego final usa una **pieza sellada**, `read_command()`. Lee una línea del teclado y te entrega un `String` que ya es tuyo. Por dentro usa cosas de mundos posteriores. Cópiala tal cual: la abrirás más adelante.

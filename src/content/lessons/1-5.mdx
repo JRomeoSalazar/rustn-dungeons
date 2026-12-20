@@ -1,0 +1,26 @@
+---
+world: mina
+order: 5
+kind: level
+title: 'Dos túneles'
+summary: 'if, else y decisiones con valor'
+hook: 'Un túnel huele a azufre. El otro, a goblin. Hay que elegir.'
+introduces: [if, if-expression, logic]
+links:
+  - { label: 'Expresiones if', url: 'https://doc.rust-lang.org/book/ch03-05-control-flow.html#if-expressions' }
+  - { label: 'if en una sentencia let', url: 'https://doc.rust-lang.org/book/ch03-05-control-flow.html#using-if-in-a-let-statement' }
+challenges: ['1-5']
+checkpoint: '1-5'
+checkpointNote: 'La llave abre la puerta y `compute_damage` ya sabe de golpes críticos.'
+---
+`if` no lleva paréntesis y las llaves son obligatorias:
+
+<Snippet id="1-5/branches" />
+
+La condición tiene que ser un `bool`. No hay valores *truthy*: ni `0`, ni una cadena vacía, ni nada que no sea `true` o `false`. Las comparaciones (`==`, `<`, `>=`) y los operadores `&&` y `||` son los que ya conoces.
+
+`if` es una **expresión**: devuelve un valor. Hace el papel del operador ternario, que en Rust no existe:
+
+<Snippet id="1-5/expression" />
+
+Las dos ramas deben dar el mismo tipo, porque `damage` solo puede tener uno.

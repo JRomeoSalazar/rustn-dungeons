@@ -1,0 +1,27 @@
+---
+world: mina
+order: 6
+kind: level
+title: 'Pasos en círculo'
+summary: 'for, while y loop'
+hook: 'Sala, goblin, sala, goblin. La mina se repite y tu código también puede.'
+introduces: [for, while, loop]
+links:
+  - { label: 'Repetición con bucles', url: 'https://doc.rust-lang.org/book/ch03-05-control-flow.html#repetition-with-loops' }
+  - { label: 'Devolver valores desde un bucle', url: 'https://doc.rust-lang.org/book/ch03-05-control-flow.html#returning-values-from-loops' }
+  - { label: 'Recorrer con for', url: 'https://doc.rust-lang.org/book/ch03-05-control-flow.html#looping-through-a-collection-with-for' }
+challenges: ['1-6']
+checkpoint: '1-6'
+checkpointNote: 'Tres salas con `for` y combates por turnos con `while`. Ya se puede perder.'
+---
+`for` recorre un rango. `1..=2` incluye el 2. `1..2` **se para antes**:
+
+<Snippet id="1-6/loops" />
+
+`while` repite mientras la condición sea cierta. `break` sale del bucle entero en el acto.
+
+`loop` repite sin condición. Como sabe que solo se sale con `break`, puede **devolver un valor** por ahí:
+
+<Snippet id="1-6/loop-value" />
+
+Una variable creada fuera del bucle se puede cambiar desde dentro, si es `mut`. Una creada dentro desaparece en cada vuelta.

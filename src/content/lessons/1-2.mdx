@@ -1,0 +1,24 @@
+---
+world: mina
+order: 2
+kind: level
+title: 'El farol y la sangre'
+summary: 'let, mut y shadowing'
+hook: 'En la mina todo cambia: la vida baja y el oro sube. Rust quiere saber qué puede cambiar y qué no.'
+introduces: [let, mut, compound, interpolation, shadowing]
+links:
+  - { label: 'Variables y mutabilidad', url: 'https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#variables-and-mutability' }
+  - { label: 'Shadowing', url: 'https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html#shadowing' }
+challenges: ['1-2']
+checkpoint: '1-2'
+checkpointNote: 'La vida y el oro llevan `mut`. `max_health` no, porque nunca cambia.'
+---
+`let` crea una variable **inmutable**. Si va a cambiar, lo dices con `mut`:
+
+<Snippet id="1-2/mutable" />
+
+Se parece a `const` en JavaScript, pero al revés: aquí lo inmutable es lo normal y `mut` es la excepción que declaras. Los nombres de variables pueden ir dentro de las llaves: `{health}`.
+
+También puedes repetir `let` con el mismo nombre. Eso es **shadowing**: creas una variable nueva que tapa a la anterior. No modifica la vieja.
+
+<Snippet id="1-2/shadowing" />

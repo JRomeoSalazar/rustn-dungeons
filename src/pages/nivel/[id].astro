@@ -1,0 +1,101 @@
+---
+import { getEntries, render } from 'astro:content';
+import Challenge from '../../components/Challenge.astro';
+import Install from '../../components/Install.astro';
+import Reward from '../../components/Reward.astro';
+import Scene from '../../components/Scene.astro';
+import Snippet from '../../components/Snippet.astro';
+import Sprite from '../../components/Sprite.astro';
+import Game from '../../layouts/Game.astro';
+import { getLessons, type Lesson } from '../../lib/content.ts';
+
+export async function getStaticPaths() {
+  const lessons = await getLessons();
+  return lessons.map((lesson, i) => ({
+    params: { id: lesson.id },
+    props: { lesson, previous: lessons[i - 1], next: lessons[i + 1] },
+  }));
+}
+
+interface Props {
+  lesson: Lesson;
+  previous?: Lesson | undefined;
+  next?: Lesson | undefined;
+}
+const { lesson, previous, next } = Astro.props;
+const { data } = lesson;
+const { Content } = await render(lesson);
+const challenges = await getEntries(data.challenges);
+const isBoss = data.kind === 'boss';
+const isInstall = data.kind === 'install';
+const number = isInstall ? 'Pantalla 0' : isBoss ? 'Jefe del Mundo 1' : `Nivel ${lesson.id}`;
+const health = challenges.reduce((sum, c) => sum + (c.data.type === 'error' ? 3 : 2), 0);
+---
+
+<Game title={`${number}: ${data.title}`} description={`${data.summary}. ${data.hook}`}>
+  <article class:list={['level', data.kind]}>
+    <header class="level-title">
+      <p>{number}</p>
+      <h1>{data.title}</h1>
+    </header>
+    <Scene>
+      <Sprite name="tuerca" animated class="at hero" />
+      {isInstall && <Sprite name="cofre" class="at door" />}
+      {data.kind === 'level' && <Sprite name="goblin" animated class="at foe" />}
+      {isBoss && <Sprite name="recaudador" size={24} class="at foe" />}
+    </Scene>
+
+    <section class="panel paper lesson">
+      <div class="speaker">
+        <Sprite name="candil" />
+        <p class="hook"><strong>Candil:</strong> {data.hook}</p>
+      </div>
+      <Content components={{ Snippet }} />
+      <aside class="links">
+        <h2>Si quieres más detalle</h2>
+        <ul>
+          {data.links.map((link) => <li><a href={link.url}>{link.label}</a> (en inglés)</li>)}
+        </ul>
+      </aside>
+    </section>
+
+    <level-game data-lesson={lesson.id} data-previous={previous?.id}>
+      <section class="panel locked" data-part="locked" hidden>
+        <Sprite name="candado" />
+        <div>
+          <h2>Reto bloqueado</h2>
+          <p>Puedes leer la explicación, pero el reto se abre al superar el nivel anterior.</p>
+          <a class="button" href="/mapa/">Ir al mapa</a>
+        </div>
+      </section>
+
+      <section class="panel arena" data-part="arena">
+        {
+          isInstall ? (
+            <Install />
+          ) : (
+            <>
+              <div class="enemy">
+                <Sprite name={isBoss ? 'recaudador' : 'goblin'} size={isBoss ? 24 : 16} animated={!isBoss} />
+                <div>
+                  <p class="enemy-name">{isBoss ? 'El Recaudador' : 'Goblin de la mina'}</p>
+                  <p class="hearts">
+                    <span class="sr-only">Vida del enemigo: <span data-health>{health} de {health}</span></span>
+                    {Array.from({ length: health }, () => <span class="heart" data-heart aria-hidden="true" />)}
+                  </p>
+                </div>
+              </div>
+              {challenges.map((challenge, i) => <Challenge challenge={challenge} first={i === 0} />)}
+            </>
+          )
+        }
+      </section>
+
+      <Reward lesson={lesson} previous={isInstall ? undefined : previous} next={next} />
+    </level-game>
+  </article>
+</Game>
+
+<script>
+  import '../../islands/level-game.ts';
+</script>

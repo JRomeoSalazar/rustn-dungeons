@@ -1,0 +1,16 @@
+---
+interface Props {
+  name: string;
+  size?: 16 | 24;
+  alt?: string;
+  /** Segundo fotograma: si existe, la figura respira. */
+  animated?: boolean;
+  class?: string;
+}
+const { name, size = 16, alt = '', animated = false, class: className } = Astro.props;
+---
+
+<span class:list={['sprite', className, { animated }]} style={`--size:${size}`}>
+  <img src={`/sprites/${name}.png`} width={size} height={size} alt={alt} />
+  {animated && <img src={`/sprites/${name}-2.png`} width={size} height={size} alt="" />}
+</span>

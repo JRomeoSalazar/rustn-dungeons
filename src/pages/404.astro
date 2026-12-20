@@ -1,0 +1,14 @@
+---
+import Scene from '../components/Scene.astro';
+import Sprite from '../components/Sprite.astro';
+import Game from '../layouts/Game.astro';
+---
+
+<Game title="Galería sin salida" description="Esta página no existe.">
+  <h1 class="screen-title">Galería sin salida</h1>
+  <Scene><Sprite name="goblin" animated class="at hero" /></Scene>
+  <section class="panel paper">
+    <p>Aquí no hay nada. Si había algo, se lo ha llevado un goblin.</p>
+    <a class="button" href="/mapa/">Volver al mapa</a>
+  </section>
+</Game>

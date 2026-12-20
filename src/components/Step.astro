@@ -1,0 +1,12 @@
+---
+interface Props {
+  first: boolean;
+}
+---
+
+<form data-step hidden={!Astro.props.first} novalidate>
+  <slot />
+  <button type="submit" class="button">¡Golpear!</button>
+  <p class="result" data-result role="status" tabindex="-1"></p>
+  <slot name="solved" />
+</form>

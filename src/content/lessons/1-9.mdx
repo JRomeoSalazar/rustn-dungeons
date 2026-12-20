@@ -1,0 +1,26 @@
+---
+world: mina
+order: 9
+kind: level
+title: 'El molde de arena'
+summary: 'Copy y clone'
+hook: 'Con arena húmeda sacas un molde de la llave. Ahora hay dos, y son independientes.'
+introduces: [copy, clone]
+links:
+  - { label: 'Datos en la pila: Copy', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#stack-only-data-copy' }
+  - { label: 'Variables y datos: clone', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#variables-and-data-interacting-with-clone' }
+challenges: ['1-9']
+checkpoint: '1-9'
+checkpointNote: 'El diario empieza con un clon del nombre del arma y luego crece por su cuenta.'
+---
+Quizá te extrañe que esto funcione desde la lección 1-2:
+
+<Snippet id="1-9/copy" />
+
+`max_health` sigue vivo porque `i32` es un tipo **Copy**. Ocupa un tamaño fijo, no tiene memoria aparte que liberar, y copiarlo es tan barato como moverlo. Lo mismo pasa con `f64`, `bool` y `char`.
+
+`String` no es Copy: duplicarlo exige pedir memoria nueva y copiar todo el texto. Rust no lo hace a escondidas. Si quieres pagar ese precio, lo escribes con `.clone()`:
+
+<Snippet id="1-9/clone" />
+
+El clon es un valor aparte, con su propia dueña. Cambiar uno no toca el otro.
