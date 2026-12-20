@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  tone?: 'ok' | 'error';
+}
+const { title, text, tone = 'ok' } = Astro.props;
+---
+
+<figure class={`terminal ${tone}`}>
+  <figcaption>{title}</figcaption>
+  <pre tabindex="0" role="group" aria-label={title}><code>{text}</code></pre>
+</figure>

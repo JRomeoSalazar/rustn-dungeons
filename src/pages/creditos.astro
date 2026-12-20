@@ -1,0 +1,33 @@
+---
+import Game from '../layouts/Game.astro';
+---
+
+<Game title="Créditos" description="Créditos, licencias y opciones de la partida.">
+  <h1 class="screen-title">Créditos</h1>
+  <section class="panel paper">
+    <h2>Hecho para este juego</h2>
+    <p>Textos, retos, personajes, sprites y código son originales.</p>
+    <h2>De otras manos</h2>
+    <ul>
+      <li>
+        Tipografía <a href="https://ggbot.itch.io/public-pixel-font">Public Pixel Font</a>, de GGBotNet. Licencia <a
+          href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a
+        >.
+      </li>
+    </ul>
+    <p>
+      Rust es una marca de la Rust Foundation. Este proyecto no está afiliado a ella ni cuenta con su respaldo. Las lecciones enlazan al
+      <a href="https://doc.rust-lang.org/book/">libro oficial de Rust</a>.
+    </p>
+    <h2>Tu partida</h2>
+    <p>El progreso se guarda solo en este navegador.</p>
+    <reset-progress>
+      <button type="button" class="button">Borrar la partida</button>
+      <p role="status"></p>
+    </reset-progress>
+  </section>
+</Game>
+
+<script>
+  import '../islands/continue-link.ts';
+</script>

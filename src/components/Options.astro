@@ -1,0 +1,46 @@
+---
+import { inline } from '../lib/content.ts';
+
+interface Option {
+  id: string;
+  correct: boolean;
+  feedback: string;
+  /** Texto con `código` en línea. */
+  text?: string;
+  /** Código o salida literal. */
+  literal?: string;
+  kind?: string;
+}
+interface Props {
+  name: string;
+  legend: string;
+  options: Option[];
+  fills?: string;
+}
+const { name, legend, options, fills } = Astro.props;
+---
+
+<fieldset data-question>
+  <legend set:html={inline(legend)} />
+  {
+    options.map((option) => (
+      <div class="option">
+        <input
+          type="radio"
+          id={option.id}
+          name={name}
+          value={option.id}
+          data-correct={option.correct ? '' : undefined}
+          data-fills={fills}
+          data-text={fills ? option.literal : undefined}
+        />
+        <label for={option.id}>
+          {option.literal === undefined ? <span set:html={inline(option.text ?? '')} /> : <code class="literal">{option.literal}</code>}
+        </label>
+        <p class="feedback" data-feedback={option.id} hidden>
+          <strong>{option.correct ? 'Acierto.' : 'Fallo.'}</strong> <span set:html={inline(option.feedback)} />
+        </p>
+      </div>
+    ))
+  }
+</fieldset>

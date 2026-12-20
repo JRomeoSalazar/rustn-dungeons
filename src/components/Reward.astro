@@ -1,0 +1,40 @@
+---
+import { addedLines, generated, inline, type Lesson } from '../lib/content.ts';
+import CodeBlock from './CodeBlock.astro';
+import Sprite from './Sprite.astro';
+import Terminal from './Terminal.astro';
+
+interface Props {
+  lesson: Lesson;
+  previous?: Lesson | undefined;
+  next?: Lesson | undefined;
+}
+const { lesson, previous, next } = Astro.props;
+const { checkpoint, checkpointNote, kind } = lesson.data;
+const { code, stdout } = generated.checkpoints[checkpoint]!;
+const before = previous && generated.checkpoints[previous.data.checkpoint]?.code;
+const added = before === undefined ? undefined : addedLines(before, code);
+const nextHref = next ? `/nivel/${next.id}/` : '/victoria/';
+---
+
+<section class="panel paper reward" data-part="reward" hidden>
+  <header class="speaker">
+    <Sprite name="cofre" />
+    <div>
+      <h2 tabindex="-1">{kind === 'install' ? 'Tu primera partida' : 'Llévalo a tu terminal'}</h2>
+      <p data-part="xp" class="xp"></p>
+    </div>
+  </header>
+  <p set:html={inline(checkpointNote)} />
+  {
+    added && (
+      <p>
+        Las líneas con <strong class="added-key">+</strong> son nuevas respecto al nivel anterior.
+      </p>
+    )
+  }
+  <CodeBlock code={code} label="src/main.rs completo" added={added} />
+  {kind !== 'install' && <button type="button" class="button small" data-copy={code}>Copiar main.rs</button>}
+  <Terminal title={kind === 'boss' ? 'cargo run · una partida de ejemplo, sin lo que se teclea' : 'cargo run'} text={stdout} />
+  <a class="button" href={nextHref}>{next ? `Siguiente: ${next.data.title}` : 'Salir de la mina'}</a>
+</section>

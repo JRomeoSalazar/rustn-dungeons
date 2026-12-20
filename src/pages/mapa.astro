@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import Sprite from '../components/Sprite.astro';
+import Game from '../layouts/Game.astro';
+import { getLessons } from '../lib/content.ts';
+
+const WIDE = 4;
+const NARROW = 3;
+
+const worlds = (await getCollection('worlds')).sort((a, b) => a.data.order - b.data.order);
+const lessons = await getLessons();
+
+/** Recorrido en zigzag: cada fila avanza en sentido contrario a la anterior. */
+function place(index: number, columns: number, total: number) {
+  const row = Math.floor(index / columns);
+  const step = index % columns;
+  const column = row % 2 === 0 ? step : columns - 1 - step;
+  const exit = index === total - 1 ? 'none' : step === columns - 1 ? 'down' : row % 2 === 0 ? 'right' : 'left';
+  return { row: row + 1, column: column + 1, exit };
+}
+---
+
+<Game title="Mapa" description="Mapa de mundos de Rust'n Goblins y tu progreso en la Mina de Óxido.">
+  <h1 class="screen-title">Mapa de mundos</h1>
+  {
+    worlds.map((world) =>
+      world.data.playable ? (
+        <section class="world">
+          <h2>
+            Mundo {world.data.order}: {world.data.name}
+          </h2>
+          <p>{world.data.topics}</p>
+          <world-map>
+            <ol class="shaft">
+              {lessons
+                .filter((lesson) => lesson.data.world.id === world.id)
+                .map((lesson, i, all) => {
+                  const wide = place(i, WIDE, all.length);
+                  const narrow = place(i, NARROW, all.length);
+                  return (
+                    <li
+                      data-lesson={lesson.id}
+                      data-state={i === 0 ? 'current' : 'locked'}
+                      data-wide={wide.exit}
+                      data-narrow={narrow.exit}
+                      class={lesson.data.kind}
+                      style={`--wr:${wide.row};--wc:${wide.column};--nr:${narrow.row};--nc:${narrow.column}`}
+                    >
+                      <a data-href={`/nivel/${lesson.id}/`} href={i === 0 ? `/nivel/${lesson.id}/` : undefined}>
+                        <span class="marker">
+                          <Sprite name="tuerca" animated class="is-current" />
+                          <Sprite name="estrella" class="is-done" />
+                          {lesson.data.kind === 'boss' ? (
+                            <Sprite name="recaudador" size={24} class="is-locked" />
+                          ) : (
+                            <Sprite name="candado" class="is-locked" />
+                          )}
+                        </span>
+                        <span class="number">{lesson.data.kind === 'install' ? '0' : lesson.data.kind === 'boss' ? 'Jefe' : lesson.id}</span>
+                        <span class="name">{lesson.data.title}</span>
+                        <span class="sr-only">
+                          (<span data-state-label>{i === 0 ? 'disponible' : 'bloqueado'}</span>)
+                        </span>
+                      </a>
+                    </li>
+                  );
+                })}
+            </ol>
+          </world-map>
+        </section>
+      ) : null,
+    )
+  }
+  <section class="sealed-worlds">
+    <h2>Galerías selladas</h2>
+    <p>Todavía no se pueden visitar.</p>
+    <ul>
+      {
+        worlds
+          .filter((world) => !world.data.playable)
+          .map((world) => (
+            <li>
+              <Sprite name="puerta" />
+              <div>
+                <h3>
+                  Mundo {world.data.order}: {world.data.name}
+                </h3>
+                <p>{world.data.topics}</p>
+              </div>
+            </li>
+          ))
+      }
+    </ul>
+  </section>
+</Game>
+
+<script>
+  import '../islands/world-map.ts';
+</script>

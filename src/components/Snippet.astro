@@ -1,0 +1,17 @@
+---
+import { errorUrl, getSnippet } from '../lib/content.ts';
+import CodeBlock from './CodeBlock.astro';
+import Terminal from './Terminal.astro';
+
+interface Props {
+  id: string;
+}
+const snippet = getSnippet(`lessons/${Astro.props.id}`);
+const error = snippet.errors[0];
+---
+
+<div class="snippet">
+  <CodeBlock code={snippet.code} label="Ejemplo en Rust" errorLine={error?.line} />
+  {error ? <Terminal title="No compila" text={error.rendered} tone="error" /> : <Terminal title="Salida" text={snippet.stdout} />}
+  {error?.code && <p class="more"><a href={errorUrl(error.code)}>Qué significa {error.code}</a></p>}
+</div>

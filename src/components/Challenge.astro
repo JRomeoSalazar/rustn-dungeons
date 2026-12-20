@@ -1,0 +1,136 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { errorUrl, getSnippet, inline, shuffle } from '../lib/content.ts';
+import { parseSource } from '../lib/rust-source.ts';
+import CodeBlock from './CodeBlock.astro';
+import Options from './Options.astro';
+import Step from './Step.astro';
+import Terminal from './Terminal.astro';
+
+interface Props {
+  challenge: CollectionEntry<'challenges'>;
+  first: boolean;
+}
+const { challenge, first } = Astro.props;
+const { id, data } = challenge;
+const snippet = getSnippet(`challenges/${id}`);
+const error = snippet.errors[0];
+const key = (...parts: (string | number)[]) => ['q', id, ...parts].join('-');
+
+const sources = import.meta.glob<string>('../../rust/snippets/challenges/*.rs', { query: '?raw', import: 'default', eager: true });
+const raw = sources[`../../rust/snippets/challenges/${id}.rs`] ?? '';
+const token = (gap: string) => `__${gap}__`;
+const codeWithGaps = parseSource(raw, token).code;
+
+const whyOptions = shuffle(
+  data.why.options.map((option, i) => ({ ...option, id: key('why', i) })),
+  `${id}-why`,
+);
+---
+
+<section data-challenge hidden={!first}>
+  <h2 tabindex="-1">{data.title}</h2>
+  <p class="prompt" set:html={inline(data.prompt)} />
+
+  {
+    data.type === 'output' && (
+      <>
+        <CodeBlock code={snippet.code} label="Código del reto" />
+        <Step first>
+          <Options
+            name={key('output')}
+            legend="La terminal muestra…"
+            options={shuffle(
+              data.options.map((option, i) => {
+                const compiles = option.correct ? snippet.compiles : option.compiles;
+                const stdout = option.correct ? snippet.stdout : (option.stdout ?? '');
+                return {
+                  id: key('output', i),
+                  correct: option.correct,
+                  feedback: option.feedback,
+                  ...(compiles ? { literal: stdout } : { text: 'Nada: el programa no compila.' }),
+                };
+              }),
+              id,
+            )}
+          />
+        </Step>
+      </>
+    )
+  }
+
+  {
+    data.type === 'gaps' && (
+      <>
+        <CodeBlock
+          code={codeWithGaps}
+          label="Código con huecos"
+          slots={data.gaps.map((gap) => ({ token: token(gap.id), id: key(gap.id), label: gap.label }))}
+        />
+        <Step first>
+          {data.gaps.map((gap) => (
+            <Options
+              name={key(gap.id)}
+              legend={`Hueco: ${gap.label}`}
+              fills={key(gap.id)}
+              options={shuffle(
+                gap.options.map((o, i) => ({ id: key(gap.id, i), correct: o.correct, feedback: o.feedback, literal: o.text })),
+                `${id}-${gap.id}`,
+              )}
+            />
+          ))}
+          <div slot="solved" data-on-solved hidden>
+            <Terminal title="Salida" text={snippet.stdout} />
+          </div>
+        </Step>
+      </>
+    )
+  }
+
+  {
+    data.type === 'error' && error && (
+      <>
+        <Step first>
+          <fieldset data-question>
+            <legend>Marca la línea que señala el compilador</legend>
+            <CodeBlock
+              code={snippet.code}
+              label="Código del reto"
+              lineChoices={data.lines.map((line) => ({
+                line: snippet.markers[line.marker]!,
+                inputId: key('line', line.marker),
+                name: key('line'),
+                correct: line.correct,
+              }))}
+            />
+            {data.lines.map((line) => (
+              <p class="feedback" data-feedback={key('line', line.marker)} hidden>
+                <strong>{line.correct ? 'Acierto.' : 'Fallo.'}</strong> <span set:html={inline(line.feedback)} />
+              </p>
+            ))}
+          </fieldset>
+        </Step>
+        <Step first={false}>
+          <Options
+            name={key('error')}
+            legend="¿Cuál es el error?"
+            options={shuffle(
+              data.options.map((o, i) => ({ id: key('error', i), correct: o.correct, feedback: o.feedback, text: o.text })),
+              `${id}-error`,
+            )}
+          />
+          <div slot="solved" data-on-solved hidden>
+            <Terminal title="El mensaje real del compilador" text={error.rendered} tone="error" />
+            <p class="more">
+              <a href={errorUrl(error.code)}>Qué significa {error.code}</a>
+            </p>
+          </div>
+        </Step>
+      </>
+    )
+  }
+
+  <Step first={false}>
+    <Options name={key('why')} legend={data.why.question} options={whyOptions} />
+  </Step>
+</section>

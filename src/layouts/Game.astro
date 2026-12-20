@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+import Sprite from '../components/Sprite.astro';
+import { palette } from '../data/palette.ts';
+import { getLessons } from '../lib/content.ts';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const total = (await getLessons()).length;
+const tokens = Object.values(palette).map(({ name, hex }) => `--${name}:${hex}`).join(';');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Rust'n Goblins</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={palette.k.hex} />
+    <link rel="icon" href="/sprites/favicon.png" type="image/png" />
+    <link rel="preload" href="/fonts/PublicPixel.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`:root{${tokens}}`} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="hud">
+      <nav aria-label="Principal">
+        <a href="/">Inicio</a>
+        <a href="/mapa/">Mapa</a>
+      </nav>
+      <xp-hud>
+        <span class="stat"><Sprite name="moneda" class="tiny" /><span class="unit">XP</span> <span data-xp>0000</span></span>
+        <span class="stat"><Sprite name="estrella" class="tiny" /><span class="sr-only">Niveles superados:</span> <span><span data-done>0</span>/{total}</span></span>
+      </xp-hud>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <a href="/creditos/">Créditos</a>
+    </footer>
+    <noscript><p class="noscript">Los retos y el progreso necesitan JavaScript. Las explicaciones se leen sin él.</p></noscript>
+    <script>
+      import '../islands/hud.ts';
+    </script>
+  </body>
+</html>

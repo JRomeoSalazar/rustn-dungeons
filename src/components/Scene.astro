@@ -1,0 +1,11 @@
+---
+interface Props {
+  label?: string;
+  tall?: boolean;
+}
+---
+
+<div class:list={['scene', { tall: Astro.props.tall }]} aria-hidden={Astro.props.label ? undefined : 'true'}>
+  <slot />
+  <div class="floor"></div>
+</div>

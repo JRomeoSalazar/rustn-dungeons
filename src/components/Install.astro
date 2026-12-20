@@ -1,0 +1,65 @@
+---
+import { generated } from '../lib/content.ts';
+import Terminal from './Terminal.astro';
+
+const INSTALL_COMMAND = "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh";
+const checks = [
+  ['rustc', 'rustc --version responde con un número de versión'],
+  ['new', 'cargo new dungeon ha creado la carpeta'],
+  ['run', 'cargo run escribe «Hello, world!»'],
+] as const;
+---
+
+<h2>1. Instala las herramientas</h2>
+<details name="system" open>
+  <summary>macOS, Linux o WSL</summary>
+  <p>
+    Es el comando de la <a href="https://rust-lang.org/tools/install/">página oficial de instalación</a>. Pégalo en tu terminal y sigue sus pasos:
+  </p>
+  <Terminal title="Terminal" text={INSTALL_COMMAND} />
+  <p>Al acabar, abre una terminal nueva para que encuentre los programas.</p>
+  <p>
+    Rust también necesita un enlazador (<em>linker</em>). Si al compilar te dice que falta <code>cc</code>, la <a
+      href="https://doc.rust-lang.org/book/ch01-01-installation.html#installing-rustup-on-linux-or-macos">guía del Book</a
+    > explica qué instalar en cada sistema.
+  </p>
+</details>
+<details name="system">
+  <summary>Windows</summary>
+  <ol>
+    <li>Descarga y ejecuta <code>rustup-init.exe</code> desde la <a href="https://rust-lang.org/tools/install/">página oficial de instalación</a>.</li>
+    <li>
+      Instala las herramientas de compilación de C++ (MSVC). Los pasos están en la <a
+        href="https://rust-lang.github.io/rustup/installation/windows-msvc.html">guía oficial para Windows</a
+      >.
+    </li>
+    <li>Abre una terminal nueva.</li>
+  </ol>
+</details>
+
+<h2>2. Comprueba que responde</h2>
+<Terminal title="rustc --version" text={generated.rustc} />
+<p>Si tu número es mayor, perfecto. Todo el curso se ha comprobado con este.</p>
+
+<h2>3. Crea tu mazmorra</h2>
+<p>Este proyecto te acompañará todo el viaje. Crecerá un poco en cada nivel.</p>
+<Terminal title="cargo new dungeon" text={generated.cargoNew} />
+<p>Entra en la carpeta y arráncalo:</p>
+<Terminal title="cd dungeon && cargo run" text={generated.checkpoints['0-0']!.stdout} />
+<p>La primera vez verás también líneas de cargo con lo que está compilando.</p>
+
+<form class="checklist">
+  <fieldset>
+    <legend>Antes de bajar, confirma</legend>
+    {
+      checks.map(([id, text]) => (
+        <label>
+          <input type="checkbox" id={`check-${id}`} required />
+          <span>{text}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <button type="submit" class="button">Coger el farol</button>
+  <p class="result" data-result role="status" tabindex="-1"></p>
+</form>
