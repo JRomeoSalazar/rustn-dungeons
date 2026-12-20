@@ -80,6 +80,7 @@ Then open the address Astro prints, normally <http://localhost:4321>. The first 
 | `bun run verify` | Checks lessons and challenges against the compiler. Run it again after editing content while `dev` is running |
 | `bun run sprites` | Rebuilds the PNG files from `src/sprites/` |
 | `bun run test` | Unit tests, with an 80 % coverage threshold |
+| `bun run check:tests` | The share of each kind of test, and that no module or checkpoint lacks tests |
 | `bun run test:integration` | The verifier against the real compiler |
 | `bun run test:e2e` | Browser tests. Needs a build and `bunx playwright install chromium` |
 | `bun run check:links` | Every link and anchor in `dist/`. Needs a build and network access |

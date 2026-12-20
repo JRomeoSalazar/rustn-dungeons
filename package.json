@@ -18,6 +18,7 @@
     "test": "node --test --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test-coverage-lines=80 --test-coverage-functions=80 \"tests/unit/*.test.ts\"",
     "test:integration": "node --test \"tests/integration/*.test.ts\"",
     "test:e2e": "playwright test",
+    "check:tests": "node scripts/check-tests.ts",
     "check:links": "node scripts/check-links.ts"
   },
   "dependencies": {
