@@ -14,6 +14,15 @@
 | Generated data is not versioned | The build always recreates it, so it cannot go stale |
 | PNG encoder written in the project | Around 70 lines avoid an image dependency |
 
+## Name and the Rust trademark
+
+Reviewed on 2026-12-20 against the [Rust trademark policy](https://rustfoundation.org/policy/rust-trademark-policy/):
+
+- Using the word "Rust" on websites and documentation to refer to the language is allowed without asking.
+- Nothing may look official, affiliated or endorsed, even at a glance. Keep the notice in the README, the footer and `/acerca/`, and never describe the project as "official" or "original".
+- Using "Rust" within another trademark needs written permission from the Rust Foundation. Do not register the project name without it.
+- The Rust logo is not used anywhere, including badges.
+
 ## Accepted risks
 
 - `bun audit` may report moderate advisories in `css-what`, which arrives through Astro. On 2026-12-20 the only fix npm offered was going back to Astro 5. Review it with each Astro update.

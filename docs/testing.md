@@ -39,6 +39,15 @@ bun run check:links
 
 The end-to-end suite and the link check read `dist/`, so build first. The link check needs network access.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every pull request, on pushes to `main` and by hand from the Actions tab. Two jobs run in parallel:
+
+- **Unit, build and e2e:** unit tests, full build and browser tests. If they fail, `test-results/` can be downloaded from the run for 7 days. It also checks links, but a broken one only warns, because other people's websites can be down.
+- **Integration:** the verifier against the real compiler.
+
+Rust, Bun and packages use the versions pinned in the repository; Node uses version 24. Actions are pinned by commit: to update one, change the hash and the version comment next to it.
+
 ## Lighthouse
 
 Not automated. With `bun run preview` running and nothing else using the machine:

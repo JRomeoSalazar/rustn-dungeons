@@ -7,6 +7,7 @@
 A retro web game, in Spanish, for people who already program.<br>
 Each level you beat adds a piece to a dungeon crawler that ends up running in your own terminal.
 
+[![CI](https://github.com/JRomeoSalazar/rustn-dungeons/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JRomeoSalazar/rustn-dungeons/actions/workflows/ci.yml)
 [![Rust 1.100.1](https://img.shields.io/badge/Rust-1.100.1-a33b22)](rust-toolchain.toml)
 [![Astro 7](https://img.shields.io/badge/Astro-7-51303a?logo=astro&logoColor=white)](https://astro.build/)
 [![TypeScript 6](https://img.shields.io/badge/TypeScript-6-1d4c5c?logo=typescript&logoColor=white)](tsconfig.json)
@@ -60,9 +61,9 @@ It is aimed at developers coming from PHP, JavaScript or similar languages. Expl
 
 You need [Node](https://nodejs.org/) >= 22.23.4, [Bun](https://bun.sh/) and [rustup](https://rust-lang.org/tools/install/). The Rust version pinned in `rust-toolchain.toml` is installed on first use.
 
-From the project folder:
-
 ```sh
+git clone https://github.com/JRomeoSalazar/rustn-dungeons.git
+cd rustn-dungeons
 bun install
 bun run dev
 ```
@@ -131,7 +132,7 @@ Smaller tasks are in the [task list](TASK_LIST.md).
 1. Create a branch from `main`, such as `feature/short-name`.
 2. Make your change. The [content guide](docs/content-guide.md) explains how to add levels and challenges.
 3. Run the [checks](docs/testing.md#before-merging).
-4. Use [Conventional Commits](https://www.conventionalcommits.org/) and open a pull request to `main`.
+4. Use [Conventional Commits](https://www.conventionalcommits.org/) and open a pull request to `main`. The same checks run there.
 
 Did you get stuck on a level, or was an explanation confusing? That is useful too: open an issue with the level number and the answer you expected.
 

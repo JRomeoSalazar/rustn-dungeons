@@ -11,11 +11,11 @@
 - [x] Unit, integration and end-to-end tests, accessibility and link checks
 - [x] Project documentation in `docs/`
 - [x] Rename to Rust'n Dungeons, legal notice and licenses
+- [x] Continuous integration with GitHub Actions
 
 ## Next
 - [ ] Playtest World 1 with developers who do not know Rust
 - [ ] Choose hosting (the build machine needs Rust)
-- [ ] Set up continuous integration with every check in `docs/testing.md`
 - [ ] Review the `css-what` advisory when Astro updates
 
 ## Later
