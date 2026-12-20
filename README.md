@@ -6,28 +6,32 @@ Current scope: screen 0 (installation), World 1 with its boss, world map and pro
 
 ## Run it
 
-Requires Node >= 22.23.4 and [rustup](https://rust-lang.org/tools/install/). The pinned toolchain in `rust-toolchain.toml` is installed on first use.
+Requires Node >= 22.23.4, [Bun](https://bun.sh/) as package manager and [rustup](https://rust-lang.org/tools/install/). The pinned toolchain in `rust-toolchain.toml` is installed on first use.
 
 ```sh
-npm install
-npm run dev          # verifies the Rust content, then starts Astro
-npm run build        # verify + astro check + static site in dist/
-npm run preview
+bun install
+bun run dev          # verifies the Rust content, then starts Astro
+bun run build        # verify + astro check + static site in dist/
+bun run preview
 ```
 
-After editing Rust, lessons or challenges while `dev` is running, run `npm run verify` again.
+After editing Rust, lessons or challenges while `dev` is running, run `bun run verify` again.
+
+Bun only installs packages and launches scripts. The scripts, the tests and Astro run on Node, so use `bun run test`, not `bun test`.
 
 | Command | What it checks |
 |---|---|
-| `npm run verify` | Compiles and runs all Rust, runs `cargo test`, and compares it with the content |
-| `npm test` | Progress and source parsing (unit) |
-| `npm run test:e2e` | Full playthrough, keyboard, storage, axe, overflow (needs a build and `npx playwright install chromium`) |
-| `npm run check:links` | Every internal and external link and anchor in `dist/` |
+| `bun run verify` | Compiles and runs all Rust, runs `cargo test`, and compares it with the content |
+| `bun run test` | Unit tests of all pure logic, with an 80 % coverage threshold |
+| `bun run test:integration` | The verifier against the real compiler, including sabotaged content |
+| `bun run test:e2e` | Full playthrough, keyboard, storage, axe, overflow (needs a build and `bunx playwright install chromium`) |
+| `bun run check:links` | Every internal and external link and anchor in `dist/` |
 
 ## Layout
 
 - `rust/snippets/`: one `.rs` file per example and challenge. Some fail on purpose.
 - `rust/checkpoints/`: the dungeon crawler after each level, one crate each, with tests.
+- `scripts/lib/`: pure logic used by the scripts in `scripts/`.
 - `scripts/verify-rust.ts`: the only source of outputs and compiler errors shown on the site. Writes `src/generated/rust.json` and `CONCEPTS.md`.
 - `src/content/`: lessons (MDX), challenges and worlds (YAML), validated by `schema.ts`.
 - `src/data/concepts.ts`: concepts and how to detect their use in code.

@@ -8,6 +8,8 @@
 - [x] World map, XP and versioned progress
 - [x] Original sprites and 16-color palette
 - [x] Unit, end-to-end, accessibility and link checks
+- [x] Bun as package manager
+- [x] Test pyramid: unit, integration and end-to-end
 
 ## Later
 - [ ] Choose hosting and set up CI
