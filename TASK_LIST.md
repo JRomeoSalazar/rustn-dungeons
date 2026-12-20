@@ -12,6 +12,7 @@
 - [x] Project documentation in `docs/`
 
 ## Next
+- [ ] Choose a license and add `LICENSE`
 - [ ] Playtest World 1 with developers who do not know Rust
 - [ ] Choose hosting (the build machine needs Rust)
 - [ ] Set up continuous integration with every check in `docs/testing.md`
