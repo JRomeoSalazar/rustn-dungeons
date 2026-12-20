@@ -1,4 +1,4 @@
-import { totalXp } from '../lib/progress.ts';
+import { completedCount, totalXp } from '../lib/progress.ts';
 import { loadProgress, PROGRESS_EVENT } from './storage.ts';
 
 class XpHud extends HTMLElement {
@@ -15,9 +15,8 @@ class XpHud extends HTMLElement {
 
   private refresh = () => {
     const progress = loadProgress();
-    const done = Object.values(progress.lessons).filter((lesson) => lesson.completed).length;
     this.querySelector('[data-xp]')!.textContent = String(totalXp(progress)).padStart(4, '0');
-    this.querySelector('[data-done]')!.textContent = String(done);
+    this.querySelector('[data-done]')!.textContent = String(completedCount(progress));
   };
 }
 

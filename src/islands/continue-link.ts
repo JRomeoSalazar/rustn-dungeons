@@ -1,16 +1,14 @@
-import { isCompleted, nextLesson } from '../lib/progress.ts';
+import { continueTarget } from '../lib/progress.ts';
 import { loadProgress, resetProgress } from './storage.ts';
 
 /** Enlace de la portada: lleva al primer nivel pendiente. */
 class ContinueLink extends HTMLElement {
   connectedCallback() {
-    const progress = loadProgress();
-    const order = this.dataset.order!.split(' ');
+    const target = continueTarget(loadProgress(), this.dataset.order!.split(' '));
+    if (!target) return;
     const link = this.querySelector('a')!;
-    if (!isCompleted(progress, order[0]!)) return;
-    const next = nextLesson(progress, order);
-    link.textContent = next ? 'Continuar' : 'Ver el mapa';
-    link.href = next ? `/nivel/${next}/` : '/mapa/';
+    link.textContent = target.label;
+    link.href = target.href;
   }
 }
 

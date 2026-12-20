@@ -3,21 +3,13 @@ import { getCollection } from 'astro:content';
 import Sprite from '../components/Sprite.astro';
 import Game from '../layouts/Game.astro';
 import { getLessons } from '../lib/content.ts';
+import { place } from '../lib/map.ts';
 
 const WIDE = 4;
 const NARROW = 3;
 
 const worlds = (await getCollection('worlds')).sort((a, b) => a.data.order - b.data.order);
 const lessons = await getLessons();
-
-/** Recorrido en zigzag: cada fila avanza en sentido contrario a la anterior. */
-function place(index: number, columns: number, total: number) {
-  const row = Math.floor(index / columns);
-  const step = index % columns;
-  const column = row % 2 === 0 ? step : columns - 1 - step;
-  const exit = index === total - 1 ? 'none' : step === columns - 1 ? 'down' : row % 2 === 0 ? 'right' : 'left';
-  return { row: row + 1, column: column + 1, exit };
-}
 ---
 
 <Game title="Mapa" description="Mapa de mundos de Rust'n Goblins y tu progreso en la Mina de Óxido.">

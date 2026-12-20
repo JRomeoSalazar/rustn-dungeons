@@ -1,7 +1,8 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { errorUrl, getSnippet, inline, shuffle } from '../lib/content.ts';
+import { errorUrl, getSnippet } from '../lib/content.ts';
 import { parseSource } from '../lib/rust-source.ts';
+import { inline, shuffle } from '../lib/text.ts';
 import CodeBlock from './CodeBlock.astro';
 import Options from './Options.astro';
 import Step from './Step.astro';

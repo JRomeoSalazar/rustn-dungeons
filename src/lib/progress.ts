@@ -87,3 +87,21 @@ export const totalXp = (progress: Progress): number =>
 
 export const nextLesson = (progress: Progress, order: string[]): string | undefined =>
   order.find((id) => !isCompleted(progress, id));
+
+export type LessonState = 'done' | 'current' | 'locked';
+
+/** Estado de cada nivel en el mapa. El primero sin superar es el actual; los demás esperan. */
+export function lessonStates(progress: Progress, order: string[]): Record<string, LessonState> {
+  const current = nextLesson(progress, order);
+  return Object.fromEntries(order.map((id) => [id, isCompleted(progress, id) ? 'done' : id === current ? 'current' : 'locked']));
+}
+
+/** Adónde lleva la portada. `null` si todavía no hay partida. */
+export function continueTarget(progress: Progress, order: string[]): { label: string; href: string } | null {
+  if (!order[0] || !isCompleted(progress, order[0])) return null;
+  const next = nextLesson(progress, order);
+  return next ? { label: 'Continuar', href: `/nivel/${next}/` } : { label: 'Ver el mapa', href: '/mapa/' };
+}
+
+export const completedCount = (progress: Progress): number =>
+  Object.values(progress.lessons).filter((lesson) => lesson.completed).length;

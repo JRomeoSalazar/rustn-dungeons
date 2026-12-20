@@ -1,10 +1,11 @@
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { availableParallelism, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import type { CompilerError } from '../src/lib/generated.ts';
+import type { CompilerError } from '../../src/lib/generated.ts';
+import { parseDiagnostics } from './diagnostics.ts';
 
-const RUST_DIR = new URL('../rust/', import.meta.url).pathname;
+const RUST_DIR = new URL('../../rust/', import.meta.url).pathname;
 const RUN_TIMEOUT_MS = 2000;
 const MAX_OUTPUT_BYTES = 1024 * 1024;
 
@@ -44,14 +45,6 @@ export function run(
   });
 }
 
-interface Diagnostic {
-  level: string;
-  message: string;
-  code: { code: string } | null;
-  rendered: string;
-  spans: { line_start: number; is_primary: boolean }[];
-}
-
 export interface CompileResult {
   compiles: boolean;
   timedOut: boolean;
@@ -59,15 +52,6 @@ export interface CompileResult {
   stdout: string;
   errors: CompilerError[];
   warnings: string[];
-}
-
-function toCompilerError(diagnostic: Diagnostic): CompilerError {
-  return {
-    code: diagnostic.code?.code ?? '',
-    line: diagnostic.spans.find((span) => span.is_primary)?.line_start ?? 0,
-    message: diagnostic.message,
-    rendered: diagnostic.rendered.trimEnd(),
-  };
 }
 
 /** Compila un programa de un solo fichero y, si puede, lo ejecuta. */
@@ -80,12 +64,7 @@ export async function compileAndRun(code: string): Promise<CompileResult> {
       cwd: dir,
       env: { RUSTUP_TOOLCHAIN: await toolchain() },
     });
-    const diagnostics = build.stderr
-      .split('\n')
-      .filter((line) => line.startsWith('{'))
-      .map((line) => JSON.parse(line) as Diagnostic);
-    const errors = diagnostics.filter((d) => d.level === 'error' && d.spans.length > 0).map(toCompilerError);
-    const warnings = diagnostics.filter((d) => d.level === 'warning' && d.spans.length > 0).map((d) => d.message);
+    const { errors, warnings } = parseDiagnostics(build.stderr);
     if (!build.ok) {
       if (errors.length === 0) throw new Error(`rustc falló sin diagnóstico:\n${build.stderr}`);
       return { compiles: false, timedOut: false, runtimeOk: false, stdout: '', errors, warnings };
@@ -109,17 +88,4 @@ let toolchainPromise: Promise<string> | undefined;
 function toolchain(): Promise<string> {
   toolchainPromise ??= run('rustup', ['show', 'active-toolchain']).then((r) => r.stdout.split(' ')[0] ?? '');
   return toolchainPromise;
-}
-
-export async function mapLimit<T, R>(items: T[], task: (item: T) => Promise<R>): Promise<R[]> {
-  const results = new Array<R>(items.length);
-  let next = 0;
-  const worker = async () => {
-    while (next < items.length) {
-      const index = next++;
-      results[index] = await task(items[index]!);
-    }
-  };
-  await Promise.all(Array.from({ length: availableParallelism() }, worker));
-  return results;
 }
