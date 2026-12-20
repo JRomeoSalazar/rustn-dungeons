@@ -1,0 +1,34 @@
+---
+world: mina
+order: 7
+kind: level
+title: 'Cada cosa con su dueña'
+summary: 'String, ámbito y liberación'
+hook: 'Tuerca graba su nombre en la bolsa. Aquí empieza lo que hace distinto a Rust.'
+introduces: [string, format, scope]
+links:
+  - { label: 'Reglas del ownership', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#ownership-rules' }
+  - { label: 'Ámbito de una variable', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#variable-scope' }
+  - { label: 'El tipo String', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#the-string-type' }
+  - { label: 'Memoria y reserva', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#memory-and-allocation' }
+challenges: ['1-7']
+checkpoint: '1-7'
+checkpointNote: 'La heroína tiene nombre y la bolsa crece en cada sala.'
+---
+El texto entre comillas es fijo. Para texto que crece o se calcula usas `String`, que guarda su contenido en memoria pedida al sistema (el *heap*):
+
+<Snippet id="1-7/string" />
+
+`format!` funciona como `println!`, pero te entrega un `String` en vez de imprimirlo.
+
+¿Quién libera esa memoria? En PHP y JavaScript, el motor, cuando ve que nadie la usa. Rust no tiene recolector de basura. Tiene tres reglas:
+
+1. Cada valor tiene **una dueña**: una variable.
+2. Solo hay **una dueña a la vez**.
+3. Cuando la dueña sale de su **ámbito** (la `}` de su bloque), el valor se libera.
+
+Fuera de su bloque, `torch` ya no existe:
+
+<Snippet id="1-7/scope" />
+
+En PHP un bloque `{ }` no crea ámbito y la variable seguiría viva. Aquí la llave de cierre es el final.

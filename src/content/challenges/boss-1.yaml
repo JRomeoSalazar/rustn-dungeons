@@ -1,0 +1,27 @@
+type: output
+title: 'Fase 1: el peaje'
+prompt: El Recaudador cobra en cada puerta. ¿Qué queda escrito?
+options:
+  - correct: true
+    feedback: 'Cuentas claras: dos puertas, y la bolsa inicial intacta.'
+  - stdout: "Peaje 1: quedan 7\nPeaje: de 12 a 7"
+    misconception: Cree que 1..=2 no incluye el 2
+    feedback: '`1..=2` incluye el 2. Sin el `=` sí se quedaría en una puerta.'
+  - stdout: "Peaje 1: quedan 7\nPeaje 2: quedan 2\nPeaje: de 2 a 2"
+    misconception: Cree que purse y gold son el mismo valor
+    feedback: '`purse` se copió a `gold`, porque `i32` es Copy. Gastar `gold` no toca `purse`.'
+  - compiles: false
+    misconception: Cree que clone mueve sign o que gold se pierde al pasarlo a la función
+    feedback: 'Compila. `sign.clone()` deja `sign` en su sitio, y `gold` se copia al llamar a la función.'
+why:
+  question: ¿Qué pasaría con `let receipt = sign;`, sin `.clone()`?
+  options:
+    - text: 'No compilaría: `sign` se habría movido a `receipt` antes de usarse en el bucle.'
+      correct: true
+      feedback: 'Eso es. `sign` se lee dentro del `for`, cuando ya no tendría valor.'
+    - text: 'Todo igual: `sign` solo se lee, nunca se modifica.'
+      misconception: Cree que el move solo importa si se modifica el valor
+      feedback: 'Leer también exige tener el valor. Tras el move, `sign` no sirve ni para mirar.'
+    - text: 'Compilaría, pero `receipt` saldría vacío.'
+      misconception: Espera un valor vacío o nulo tras el move
+      feedback: 'Rust no deja valores vacíos por el camino. El error sale al compilar.'

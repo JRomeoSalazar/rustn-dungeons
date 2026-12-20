@@ -1,0 +1,27 @@
+type: output
+title: El cartel de la entrada
+prompt: ¿Qué aparece en la terminal?
+options:
+  - correct: true
+    feedback: 'Eso es. `print!` deja el cursor en la misma línea y `println!` la termina.'
+  - stdout: "Nivel \n1\nOro: 0 de 50"
+    misconception: Cree que print! también salta de línea
+    feedback: '`print!` no salta de línea. Lo siguiente que escribas continúa justo detrás.'
+  - stdout: 'Nivel 1Oro: 0 de 50'
+    misconception: Trata println! como echo de PHP, que no añade salto
+    feedback: '`println!` no es `echo`: añade el salto de línea al final, siempre.'
+  - stdout: "Nivel {}\nOro: {} de {}"
+    misconception: Cree que las llaves son texto literal
+    feedback: 'Las llaves `{}` son huecos. Cada una se cambia por el siguiente valor de la lista.'
+why:
+  question: 'En `println!("{} y {}", 3)` falta un valor. ¿Cuándo te enteras?'
+  options:
+    - text: Al compilar, porque la macro cuenta los huecos antes de que exista el programa.
+      correct: true
+      feedback: 'Exacto. La `!` indica que `println!` se expande al compilar, y ahí se ve que no cuadran.'
+    - text: Al ejecutar, con una excepción al llegar a esa línea.
+      misconception: Espera el comportamiento de sprintf en PHP 8
+      feedback: 'Eso haría `sprintf` en PHP. En Rust el error sale antes: no llega a haber programa que ejecutar.'
+    - text: 'Nunca: el hueco que sobra se imprime vacío.'
+      misconception: Espera que el valor ausente sea undefined o null
+      feedback: 'Rust no rellena con vacío ni con `undefined`. Un hueco sin valor es un error de compilación.'

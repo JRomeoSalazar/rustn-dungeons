@@ -1,0 +1,30 @@
+type: output
+title: Dos objetos, un nombre
+prompt: Hay dos `item`. ¿Qué imprime?
+options:
+  - correct: true
+    feedback: 'Sí. El `item` interior tapa al exterior solo hasta su `}`.'
+  - stdout: "Dentro: pico\nFuera: pico"
+    misconception: Cree que el bloque no crea ámbito y que el segundo let reasigna
+    feedback: 'Así iría en PHP, donde un bloque no crea ámbito. Aquí `let` crea otra variable que muere en la `}`.'
+  - stdout: "Dentro: farol\nFuera: farol"
+    misconception: Cree que la primera declaración prevalece
+    feedback: 'Manda la declaración más cercana. Dentro del bloque, `item` es el pico.'
+  - compiles: false
+    misconception: Cree que el nombre repetido choca o que el valor exterior se pierde
+    feedback: 'Compila. Repetir el nombre es shadowing, y el farol sigue teniendo dueña: el `item` de fuera.'
+why:
+  question: ¿Cuándo se libera la memoria de «pico»?
+  options:
+    - text: 'En la `}` del bloque interior, cuando su dueña sale de ámbito.'
+      correct: true
+      feedback: 'Eso es. El momento se sabe leyendo el código, sin recolector y sin liberar a mano.'
+    - text: 'Cuando el recolector de basura vea que nadie lo usa.'
+      misconception: Asume que hay un recolector de basura
+      feedback: 'Rust no tiene recolector. La liberación está ligada al ámbito de la dueña.'
+    - text: 'Al acabar `main`, junto con todo lo demás.'
+      misconception: Asume ámbito de función en lugar de bloque
+      feedback: 'Se libera antes. Su dueña se creó en el bloque interior y no pasa de ahí.'
+    - text: 'Después del `println!`, porque es su último uso.'
+      misconception: Confunde el último uso con el final del ámbito
+      feedback: 'Lo que cuenta es el ámbito, no el último uso. Podrías volver a usarlo antes de la `}`.'

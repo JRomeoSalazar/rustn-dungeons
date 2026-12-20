@@ -1,0 +1,27 @@
+---
+world: mina
+order: 4
+kind: level
+title: 'Las reglas de la casa'
+summary: 'Funciones y valor de retorno'
+hook: 'Los goblins también tienen reglas. Escríbelas una vez y úsalas en cada combate.'
+introduces: [fn, return, expression]
+links:
+  - { label: 'Funciones', url: 'https://doc.rust-lang.org/book/ch03-03-how-functions-work.html#functions' }
+  - { label: 'Sentencias y expresiones', url: 'https://doc.rust-lang.org/book/ch03-03-how-functions-work.html#statements-and-expressions' }
+  - { label: 'Funciones que devuelven valores', url: 'https://doc.rust-lang.org/book/ch03-03-how-functions-work.html#functions-with-return-values' }
+challenges: ['1-4']
+checkpoint: '1-4'
+checkpointNote: 'El título, el marcador y el daño salen de `main` y pasan a funciones.'
+---
+En una función, los tipos de los parámetros son **obligatorios**. El de retorno va detrás de `->`:
+
+<Snippet id="1-4/function" />
+
+Mira la última línea: no hay `return` ni `;`. Una función devuelve **su última expresión**. `return` existe, pero se reserva para salir antes de tiempo.
+
+El `;` convierte una expresión en una sentencia y tira su valor. Por eso aquí no es decoración. La regla vale para cualquier bloque entre llaves:
+
+<Snippet id="1-4/block" />
+
+El orden da igual: puedes llamar a una función definida más abajo.

@@ -1,0 +1,27 @@
+type: output
+title: Copias y moldes
+prompt: Se cambian `wounded` y `title`. ¿Qué queda en cada variable?
+options:
+  - correct: true
+    feedback: 'Bien. Ni la copia del número ni el clon del texto están unidos a su original.'
+  - stdout: "15 y 15\nTuerca la Chatarrera y Tuerca la Chatarrera"
+    misconception: Cree que las variables comparten el mismo valor, como objetos en JS
+    feedback: 'Eso pasaría si compartieran el valor. Aquí cada variable es dueña del suyo.'
+  - stdout: "20 y 15\nTuerca la Chatarrera y Tuerca la Chatarrera"
+    misconception: Cree que clone produce otro puntero al mismo texto
+    feedback: 'El número lo tienes. `clone` duplica el texto completo: cambiar `title` no toca `name`.'
+  - compiles: false
+    misconception: Cree que health se movió a wounded o name a title
+    feedback: 'Compila. `i32` se copia en vez de moverse, y `name.clone()` entrega un duplicado, no el original.'
+why:
+  question: '`let wounded = health;` no necesita `.clone()`. ¿Por qué?'
+  options:
+    - text: 'Porque `i32` es Copy: tamaño fijo, sin memoria aparte, y copiarlo no deja nada que liberar dos veces.'
+      correct: true
+      feedback: 'Eso es. Sin memoria que liberar, tener dos no supone ningún peligro.'
+    - text: 'Porque el compilador añade `.clone()` cuando ve que reutilizas la variable.'
+      misconception: Cree que Rust clona automáticamente según el uso
+      feedback: 'Rust nunca clona a escondidas. Si lo hiciera, el `String` de la lección anterior habría compilado.'
+    - text: 'Porque `health` no es `mut` y lo inmutable se puede compartir.'
+      misconception: Vincula Copy con la inmutabilidad
+      feedback: 'Un `String` inmutable también se mueve. Lo que decide es el tipo, no el `mut`.'

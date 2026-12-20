@@ -1,0 +1,41 @@
+type: error
+title: La poción prohibida
+prompt: Este código no compila. Busca dónde se queja el compilador.
+lines:
+  - marker: max
+    misconception: Cree que una variable inmutable necesita otra palabra clave o un tipo
+    feedback: 'Esta línea es correcta. `let` sin más crea una variable inmutable y Rust deduce el tipo.'
+  - marker: health
+    misconception: Cree que mut se hereda del valor de origen
+    feedback: 'Es válida. `health` es otra variable y decide por su cuenta si es `mut`, aunque `max_health` no lo sea.'
+  - marker: hit
+    misconception: Cree que no se puede modificar nada con un operador compuesto
+    feedback: '`health` se declaró con `mut`, así que restarle 5 está permitido.'
+  - marker: raise
+    correct: true
+    feedback: 'Aquí es. `max_health` ya tiene un valor y no lleva `mut`.'
+options:
+  - code: E0384
+    text: Asignas por segunda vez a una variable inmutable
+    correct: true
+    feedback: 'Eso es. Sin `mut`, una variable recibe su valor una sola vez.'
+  - code: E0428
+    text: Ya existe algo con ese nombre
+    misconception: Confunde reasignar con volver a declarar
+    feedback: 'Aquí no se declara nada, solo se asigna. Además, repetir `let max_health` sería legal: es shadowing.'
+  - code: E0308
+    text: El tipo del nuevo valor no coincide
+    misconception: Cree que cambiar de valor es cambiar de tipo
+    feedback: '20 y 25 son del mismo tipo. El problema no es qué asignas, sino que no puedes asignar.'
+why:
+  question: '`health` se creó a partir de `max_health`. ¿Por qué una puede cambiar y la otra no?'
+  options:
+    - text: 'Porque `mut` pertenece a la variable, no al valor: cada `let` decide por sí mismo.'
+      correct: true
+      feedback: 'Exacto. La mutabilidad es un permiso de la variable. El número 20 no sabe nada de eso.'
+    - text: Porque los números son inmutables y `health` guarda una referencia a `max_health`.
+      misconception: Proyecta las referencias de PHP o JS sobre los enteros
+      feedback: 'No hay referencia. `health` tiene su propio 20 y por eso cambiarla no afecta a `max_health`.'
+    - text: 'Porque `max_health` se usó antes, y una variable se bloquea al leerla.'
+      misconception: Cree que leer una variable la congela
+      feedback: 'Leer no bloquea nada. `max_health` es inmutable desde su `let`, se lea o no.'

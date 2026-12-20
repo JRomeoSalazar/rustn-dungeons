@@ -1,0 +1,52 @@
+type: gaps
+title: 'Fase 3: el último golpe'
+prompt: Engaña al Recaudador con una falsificación, conserva tu martillo y túmbalo.
+gaps:
+  - id: tribute
+    label: Tributo
+    options:
+      - text: confiscate(hammer.clone());
+        correct: true
+        feedback: 'Se guarda el duplicado. El martillo auténtico sigue siendo tuyo.'
+      - text: confiscate(hammer);
+        misconception: Cree que pasar un argumento no afecta a la variable
+        feedback: 'Le das el martillo de verdad y `confiscate` no lo devuelve. Luego no puedes nombrarlo.'
+      - text: let hammer = confiscate(hammer);
+        misconception: Cree que toda función devuelve lo que recibe
+        feedback: '`confiscate` no tiene `->`: no devuelve nada. Recogerías un hueco, no un martillo.'
+  - id: condition
+    label: Condición
+    options:
+      - text: boss_health > 0
+        correct: true
+        feedback: 'Un `bool` de verdad, que será falso cuando caiga.'
+      - text: boss_health
+        misconception: Cree que un número sirve como condición
+        feedback: 'Un número no es una condición. `while` pide un `bool`, igual que `if`.'
+      - text: boss_health == 0
+        misconception: Confunde la condición de seguir con la de parar
+        feedback: '`while` repite mientras se cumple. Con 9 de vida no llegaría a empezar, y el jefe sigue en pie.'
+  - id: strike
+    label: Golpe
+    options:
+      - text: boss_health = strike(boss_health);
+        correct: true
+        feedback: 'La función calcula y tú guardas el resultado en la variable de fuera.'
+      - text: strike(boss_health);
+        misconception: Cree que la función modifica la variable que recibe
+        feedback: '`strike` recibe una copia. Si no guardas el resultado, la vida no baja y el bucle no acaba nunca.'
+      - text: let boss_health = strike(boss_health);
+        misconception: Cree que el shadowing actualiza la variable exterior
+        feedback: '`let` crea otra variable que muere en cada vuelta. La de fuera sigue en 9 y el bucle no acaba.'
+why:
+  question: El Recaudador se queda con todo. ¿Qué idea del Mundo 1 lo derrota?
+  options:
+    - text: 'La firma dice quién acaba siendo la dueña: si una función recibe un `String` y no lo devuelve, se lo queda.'
+      correct: true
+      feedback: 'Esa es. Lees `fn confiscate(item: String)` y ya sabes qué pierdes, sin mirar por dentro.'
+    - text: 'Las funciones nunca se quedan con nada: quien llama decide si recupera el valor.'
+      misconception: Cree que quien llama puede recuperar un valor movido
+      feedback: 'Una vez entregado, solo vuelve si la función lo devuelve. Quien llama no puede reclamarlo.'
+    - text: 'Conviene clonar siempre antes de llamar a una función.'
+      misconception: Cree que clone es la solución universal
+      feedback: 'Clonar cuesta memoria y tiempo. Aquí tenía sentido porque necesitabas dos. Si no, mueve.'

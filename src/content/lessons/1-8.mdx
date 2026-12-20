@@ -1,0 +1,27 @@
+---
+world: mina
+order: 8
+kind: level
+title: 'Del cofre a la mano'
+summary: 'Move: el valor cambia de dueña'
+hook: 'Hay una llave inglesa en el cofre. Solo hay una. Si la coges, el cofre se queda vacío.'
+introduces: [move]
+links:
+  - { label: 'Variables y datos: move', url: 'https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html#variables-and-data-interacting-with-move' }
+challenges: ['1-8']
+checkpoint: '1-8'
+checkpointNote: 'El arma pasa del cofre a la heroína. `chest` ya no se puede usar.'
+---
+¿Qué hace `let hand = chest;` con un `String`?
+
+<Snippet id="1-8/move" />
+
+En PHP y JavaScript, con un objeto, tendrías **dos variables que apuntan a lo mismo**. Rust no puede permitirlo: al acabar el bloque, las dos querrían liberar la misma memoria.
+
+Su solución es el **move**: el valor pasa a `hand`, y `chest` queda inservible. No se copia el texto ni se comparte. Cambia de dueña.
+
+Usar la variable antigua es un error de compilación:
+
+<Snippet id="1-8/move-error" />
+
+El mensaje habla de *borrow* («tomar prestado»). Aquí significa solo «intentas leerlo». La lección de verdad sobre préstamos llega en el Mundo 2. `println!` mira sin quedarse con nada: no mueve.

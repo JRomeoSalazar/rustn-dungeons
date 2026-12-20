@@ -1,0 +1,41 @@
+type: error
+title: Monedas con decimales
+prompt: El tasador rechaza esta cuenta. ¿En qué línea?
+lines:
+  - marker: luck
+    misconception: Cree que hace falta una marca especial para los decimales
+    feedback: 'Línea correcta: `1.5` ya es un `f64`.'
+  - marker: double
+    misconception: Cree que una constante sin tipo no puede operar con un i32
+    feedback: 'Es válida. Rust deduce que ese `2` es un `i32`, como `coins`.'
+  - marker: loot
+    correct: true
+    feedback: 'Aquí es. `double` es `i32` y `luck` es `f64`.'
+  - marker: print
+    misconception: Cree que el fallo aparece al usar el resultado, como en ejecución
+    feedback: 'El compilador no espera a que uses el resultado. La cuenta ya es imposible antes.'
+options:
+  - code: E0277
+    text: No se sabe multiplicar un i32 por un f64
+    correct: true
+    feedback: 'Sí. Para esa pareja de tipos no hay ninguna multiplicación definida.'
+  - code: E0282
+    text: Falta anotar el tipo de la variable
+    misconception: Cree que todo let necesita un tipo escrito
+    feedback: 'Anotar `loot` no arregla nada. El problema está en los dos lados del `*`.'
+  - code: E0384
+    text: Se reasigna una variable inmutable
+    misconception: Cree que operar con una variable la modifica
+    feedback: 'Multiplicar solo lee `double` y `luck`. Nadie cambia de valor.'
+why:
+  question: ¿Por qué Rust no convierte `double` a `f64` por su cuenta, como haría PHP?
+  options:
+    - text: Porque una conversión puede perder información, y prefiere que la escribas tú.
+      correct: true
+      feedback: 'Eso es. Con `double as f64 * luck` la conversión queda a la vista de quien lea el código.'
+    - text: 'Porque `i32` y `f64` no se pueden convertir entre sí.'
+      misconception: Confunde sin conversión implícita con sin conversión
+      feedback: 'Sí se puede, con `as`. Lo que no hay es conversión automática.'
+    - text: 'Porque `luck` no es `mut` y su valor no se puede adaptar.'
+      misconception: Mezcla mutabilidad con conversión de tipos
+      feedback: '`mut` permite cambiar el valor, nunca el tipo. Una variable conserva su tipo siempre.'
