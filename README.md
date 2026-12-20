@@ -131,8 +131,9 @@ Smaller tasks are in the [task list](TASK_LIST.md).
 
 1. Create a branch from `main`, such as `feature/short-name`.
 2. Make your change. The [content guide](docs/content-guide.md) explains how to add levels and challenges.
-3. Run the [checks](docs/testing.md#before-merging).
-4. Use [Conventional Commits](https://www.conventionalcommits.org/) and open a pull request to `main`. The same checks run there.
+3. Add tests for every behavior you add or change, following the [testing rules](docs/testing.md#rules).
+4. Run the [checks](docs/testing.md#before-merging).
+5. Use [Conventional Commits](https://www.conventionalcommits.org/) and open a pull request to `main`. The same checks run there.
 
 Did you get stuck on a level, or was an explanation confusing? That is useful too: open an issue with the level number and the answer you expected.
 

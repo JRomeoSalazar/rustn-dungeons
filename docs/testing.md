@@ -1,5 +1,20 @@
 # Testing
 
+## Rules
+
+1. Every new or changed behavior ships with its tests in the same change. Only changes without behavior, such as docs or styling, are exempt.
+2. Fix a bug by first writing a test that fails because of it.
+3. Test at the lowest level that can prove the behavior:
+   - **Unit:** pure logic. Move logic out of islands and scripts into `src/lib/` or `scripts/lib/` so it can be tested here.
+   - **Integration:** anything that needs the Rust compiler, including each checkpoint program.
+   - **End to end:** what only a browser can show, such as a player journey, the keyboard or storage.
+4. Keep each suite's share of the total number of tests within the target below.
+5. Keep unit coverage at 80 % or more of lines and functions. Never lower the threshold or delete a test to make it pass.
+
+`bun run test` enforces only the coverage threshold, and only for files that unit tests load. A new file with no tests does not make it fail, so check rules 1 to 4 in review. Update the counts below when you add or remove tests.
+
+## Suites
+
 | Suite | Tests | Share | Target | Location |
 |---|---|---|---|---|
 | Unit | 112 | 79 % | 70-80 % | `tests/unit/` |
